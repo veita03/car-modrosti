@@ -17,6 +17,12 @@ require_once __DIR__ . '/inc/zgodbe-admin.php';
 require_once __DIR__ . '/inc/donacije.php';
 require_once __DIR__ . '/inc/trgovina.php';
 
+// Podstrani (vsaka v svoji datoteki: knjiga vtisov, dogodki, povejte nam, vaše misli, ustvarjanje, ideje).
+foreach ( (array) glob( __DIR__ . '/inc/strani/*.php' ) as $car_modrosti_stran ) {
+	require_once $car_modrosti_stran;
+}
+unset( $car_modrosti_stran );
+
 add_action(
 	'after_setup_theme',
 	function () {
