@@ -99,7 +99,7 @@
 	width: 44px;
 	height: 44px;
 	border-radius: 50%;
-	background: radial-gradient(circle, #ECCB96 0 16%, #D2A468 17% 19%, #E6C08A 20% 33%, #C99A5E 34% 36%, #DFB67C 37% 55%, #B98850 56% 59%, #9A6A3C 60% 74%, #5C3A1C 75% 100%);
+	background: radial-gradient(circle, #EBC994 0, #E0B880 55%, #B98850 56% 59%, #9A6A3C 60% 74%, #5C3A1C 75% 100%);
 	box-shadow: 0 4px 8px rgba(40, 25, 8, .35);
 }
 .idj-st {

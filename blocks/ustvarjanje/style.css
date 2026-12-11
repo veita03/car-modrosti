@@ -16,7 +16,7 @@
 	--us-mehko: #6A5A3C;
 	--us-caveat: var(--wp--preset--font-family--caveat, Caveat, cursive);
 	--us-lora: var(--wp--preset--font-family--lora, Lora, Georgia, serif);
-	--us-disk: radial-gradient(circle, #ECCB96 0 16%, #D2A468 17% 19%, #E6C08A 20% 33%, #C99A5E 34% 36%, #DFB67C 37% 55%, #B98850 56% 59%, #9A6A3C 60% 74%, #5C3A1C 75% 100%);
+	--us-disk: radial-gradient(circle, #EBC994 0, #E0B880 55%, #B98850 56% 59%, #9A6A3C 60% 74%, #5C3A1C 75% 100%);
 	--us-ozgano: brightness(.5) sepia(.35) saturate(1.3);
 	font-family: var(--us-lora);
 	color: var(--us-crnilo);

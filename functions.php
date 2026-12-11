@@ -42,7 +42,7 @@ add_action(
 			'car-modrosti',
 			get_theme_file_uri( 'assets/css/tema.css' ),
 			array(),
-			CAR_MODROSTI_VERSION
+			CAR_MODROSTI_VERSION . '.' . filemtime( get_theme_file_path( 'assets/css/tema.css' ) )
 		);
 		$deske = car_modrosti_deske_datoteka();
 		if ( $deske ) {
