@@ -34,14 +34,14 @@ $wrapper = get_block_wrapper_attributes( array( 'class' => 'jasa jasa--' . $slog
 // 1440 × 900, mx/my/mw pa na mobilnem platnu 390 × 820. Pod sliko je naša lesena tablica s pravim napisom
 // (enaka kot v meniju in na kažipotu). »brez_table« = slika že ima napis (koledar), tablice ni.
 $portal = array(
-	'zgodbe'      => array( 'img' => 'predmet-zgodbe', 'iw' => 665, 'ih' => 225, 'x' => 455, 'y' => 67, 'w' => 200, 'mx' => 35, 'my' => 118, 'mw' => 140 ),
-	'trgovinica'  => array( 'img' => 'predmet-trgovinica', 'iw' => 359, 'ih' => 315, 'x' => 827, 'y' => 51, 'w' => 115, 'mx' => 258, 'my' => 92, 'mw' => 82 ),
-	'ustvarjanje' => array( 'img' => 'predmet-ustvarjanje', 'iw' => 367, 'ih' => 405, 'x' => 992, 'y' => 321, 'w' => 120, 'mx' => 276, 'my' => 196, 'mw' => 82 ),
-	'ideje'       => array( 'img' => 'predmet-ideje', 'iw' => 374, 'ih' => 404, 'x' => 827, 'y' => 611, 'w' => 116, 'mx' => 254, 'my' => 548, 'mw' => 78 ),
-	'dogodki'     => array( 'img' => 'dogodki', 'iw' => 448, 'ih' => 388, 'x' => 475, 'y' => 626, 'w' => 160, 'mx' => 42, 'my' => 552, 'mw' => 112, 'brez_table' => true ),
+	'zgodbe'      => array( 'img' => 'predmet-zgodbe', 'iw' => 665, 'ih' => 225, 'x' => 295, 'y' => 198, 'w' => 200, 'mx' => 16, 'my' => 228, 'mw' => 120 ),
+	'trgovinica'  => array( 'img' => 'predmet-trgovinica', 'iw' => 359, 'ih' => 315, 'x' => 987, 'y' => 182, 'w' => 115, 'mx' => 274, 'my' => 196, 'mw' => 82 ),
+	'ustvarjanje' => array( 'img' => 'predmet-ustvarjanje', 'iw' => 367, 'ih' => 405, 'x' => 972, 'y' => 455, 'w' => 118, 'mx' => 283, 'my' => 488, 'mw' => 80 ),
+	'ideje'       => array( 'img' => 'predmet-ideje', 'iw' => 374, 'ih' => 404, 'x' => 671, 'y' => 650, 'w' => 98, 'mx' => 153, 'my' => 591, 'mw' => 84 ),
+	'dogodki'     => array( 'img' => 'dogodki', 'iw' => 448, 'ih' => 388, 'x' => 645, 'y' => 25, 'w' => 150, 'mx' => 135, 'my' => 98, 'mw' => 120, 'brez_table' => true ),
 	'misli'       => array( 'x' => 507, 'y' => 668, 'w' => 150, 'mx' => 30, 'my' => 650, 'mw' => 130 ),
 	'povejte'     => array( 'x' => 262, 'y' => 512, 'w' => 250, 'mx' => 8, 'my' => 560, 'mw' => 170 ),
-	'vtisi'       => array( 'img' => 'predmet-vtisi', 'iw' => 524, 'ih' => 177, 'x' => 297, 'y' => 357, 'w' => 180, 'mx' => 10, 'my' => 214, 'mw' => 122 ),
+	'vtisi'       => array( 'img' => 'predmet-vtisi', 'iw' => 524, 'ih' => 177, 'x' => 322, 'y' => 525, 'w' => 176, 'mx' => 12, 'my' => 536, 'mw' => 118 ),
 );
 $pc = static fn( float $v, float $od ): string => round( $v / $od * 100, 3 ) . '%';
 ?>
