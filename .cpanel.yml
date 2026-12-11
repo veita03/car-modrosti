@@ -5,4 +5,5 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home/carmodro/public_html/wp-content/themes/car-modrosti/
     - /bin/mkdir -p $DEPLOYPATH
-    - /bin/rsync -a --delete --exclude '.git' --exclude '.cpanel.yml' --exclude '.github' ./ $DEPLOYPATH
+    - /bin/cp -R assets blocks inc parts patterns templates $DEPLOYPATH
+    - /bin/cp functions.php style.css theme.json $DEPLOYPATH

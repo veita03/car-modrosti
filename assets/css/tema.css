@@ -360,6 +360,14 @@
 }
 .car-naslov-tablica::before { left: 14px; }
 .car-naslov-tablica::after { right: 14px; }
+@media (max-width: 600px) {
+	.car-naslov-tablica.wp-block-post-title,
+	.car-naslov-tablica {
+		font-size: clamp(1.7rem, 8vw, 2.4rem) !important;
+		padding: .2em .85em .3em;
+		line-height: 1.15;
+	}
+}
 
 /* Uvodni odstavek */
 .car-uvod { text-align: center; font-style: italic; }

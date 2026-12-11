@@ -136,6 +136,11 @@ function car_modrosti_tocke(): array {
 		),
 	);
 
+	// Začasno združeno v Knjigo vtisov (podatki ostanejo, da jih lahko kasneje vrnemo).
+	foreach ( car_modrosti_skrite_tocke() as $skrita ) {
+		unset( $t[ $skrita ] );
+	}
+
 	foreach ( $t as $id => &$tocka ) {
 		$tocka['id']      = $id;
 		$tocka['url']     = car_modrosti_url( $tocka['pot'] );
@@ -148,6 +153,14 @@ function car_modrosti_tocke(): array {
 	unset( $tocka );
 
 	return apply_filters( 'car_modrosti_tocke', $t );
+}
+
+/**
+ * Točke, ki so trenutno skrite (Povejte nam in Vaše misli sta združeni v Knjigo vtisov).
+ * Za vrnitev točke jo odstrani s seznama.
+ */
+function car_modrosti_skrite_tocke(): array {
+	return array( 'povejte', 'misli' );
 }
 
 /**

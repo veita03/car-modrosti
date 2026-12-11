@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "car-modrosti/dogodki",
+	"title": "Dogodki – Mesec na jasi",
+	"category": "theme",
+	"icon": "calendar-alt",
+	"description": "Mesečni koledar z znaki (metulj, kresnica, list, cvet), legendo ter seznamom prihajajočih in preteklih dogodkov.",
+	"textdomain": "car-modrosti",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"multiple": false
+	},
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "wide"
+		}
+	},
+	"style": "car-modrosti-dogodki",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php",
+	"version": "1.0.0"
+}

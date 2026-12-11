@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "car-modrosti/vase-misli",
+	"version": "1.0.0",
+	"title": "Vaše misli – vprašanje meseca",
+	"category": "theme",
+	"icon": "format-chat",
+	"description": "Vprašanje meseca z obrazcem za odgovor, odobrenimi odgovori (»tudi meni«) in preteklimi vprašanji.",
+	"textdomain": "car-modrosti",
+	"supports": {
+		"html": false,
+		"align": [
+			"full"
+		],
+		"multiple": false
+	},
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"style": "file:./style.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

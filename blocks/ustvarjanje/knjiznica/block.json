@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "car-modrosti/ustvarjanje",
+	"title": "Ustvarjanje – knjižnica projektov",
+	"category": "theme",
+	"icon": "art",
+	"description": "Kartice ustvarjalnih projektov s filtri po tehniki, letnem času in starosti (lesene deske).",
+	"textdomain": "car-modrosti",
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"align": [ "wide", "full" ]
+	},
+	"attributes": {
+		"align": { "type": "string", "default": "wide" },
+		"naStran": { "type": "integer", "default": 12 }
+	},
+	"style": "car-modrosti-ustvarjanje",
+	"render": "file:./render.php",
+	"version": "1.0.0"
+}

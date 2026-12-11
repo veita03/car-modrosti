@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "car-modrosti/povejte-nam",
+	"title": "Povejte nam – povej svojo zgodbo",
+	"category": "theme",
+	"icon": "format-video",
+	"description": "Snemalnik zgodb (video, glas ali zapis), ki gre zasebno k skrbniku, in Video kotiček odobrenih posnetkov. Zgodbe: skrbništvo › Povejte nam.",
+	"textdomain": "car-modrosti",
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"align": [ "wide" ]
+	},
+	"attributes": {
+		"align": { "type": "string", "default": "wide" }
+	},
+	"style": "file:./style.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php",
+	"version": "0.1.0"
+}

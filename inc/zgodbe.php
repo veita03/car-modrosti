@@ -359,7 +359,7 @@ function car_zgodbe_stran_html( array $s, int $n ): string {
 		case 'vase':
 			$ime     = $s['kat'] ? $s['kat']->name : __( 'Vaše zgodbe', 'car-modrosti' );
 			$vseh    = car_zgodbe_nadrejena();
-			$poslji  = car_modrosti_url( 'povejte-nam' );
+			$poslji  = car_modrosti_url( 'knjiga-vtisov' );
 			?>
 			<div class="pin">
 				<p class="kick"><?php echo esc_html( $ime ); ?></p>

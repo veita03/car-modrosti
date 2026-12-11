@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "car-modrosti/dogodek",
+	"title": "Dogodek – podrobnosti",
+	"category": "theme",
+	"icon": "tickets-alt",
+	"description": "Podrobnosti posameznega dogodka (ura, kraj, starost, cena, prijava) za predlogo dogodka.",
+	"textdomain": "car-modrosti",
+	"usesContext": [ "postId", "postType" ],
+	"supports": {
+		"html": false,
+		"align": [ "wide" ],
+		"multiple": false
+	},
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "wide"
+		}
+	},
+	"style": "car-modrosti-dogodki",
+	"render": "file:./render.php",
+	"version": "1.0.0"
+}

@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "car-modrosti/projekt",
+	"title": "Ustvarjanje – stran projekta",
+	"category": "theme",
+	"icon": "art",
+	"description": "Video s poglavji, pripomočki, koraki s fotografijami in povezave na komplet, delavnico in predlogo za tisk.",
+	"textdomain": "car-modrosti",
+	"usesContext": [ "postId", "postType" ],
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"inserter": false,
+		"align": [ "wide", "full" ]
+	},
+	"attributes": {
+		"align": { "type": "string", "default": "wide" }
+	},
+	"style": "car-modrosti-ustvarjanje",
+	"viewScript": "car-modrosti-ustvarjanje",
+	"render": "file:./render.php",
+	"version": "1.0.0"
+}
