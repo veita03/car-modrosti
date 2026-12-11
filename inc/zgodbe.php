@@ -338,14 +338,19 @@ function car_zgodbe_stran_html( array $s, int $n ): string {
 			break;
 
 		case 'zgodba':
-			$odstavki = car_zgodbe_odlomek( $s['post'] );
+			$slika    = has_post_thumbnail( $s['post'] );
+			$odstavki = car_zgodbe_odlomek( $s['post'], $slika ? 30 : 58 );
 			$prvi     = array_shift( $odstavki );
 			$crka     = mb_substr( $prvi, 0, 1 );
 			?>
 			<div class="pin st">
 				<p class="kick"><?php echo esc_html( $s['kat']->name ); ?></p>
 				<h3 class="stt"><?php echo esc_html( get_the_title( $s['post'] ) ); ?></h3>
-				<?php echo $okras; // phpcs:ignore WordPress.Security.EscapeOutput ?>
+				<?php if ( $slika ) : ?>
+					<span class="pslika"><?php echo get_the_post_thumbnail( $s['post'], 'medium_large', array( 'alt' => '', 'loading' => 'lazy', 'decoding' => 'async' ) ); ?></span>
+				<?php else : ?>
+					<?php echo $okras; // phpcs:ignore WordPress.Security.EscapeOutput ?>
+				<?php endif; ?>
 				<p class="tx"><span class="dc" aria-hidden="true"><?php echo esc_html( $crka ); ?></span><span class="screen-reader-text"><?php echo esc_html( $crka ); ?></span><?php echo esc_html( mb_substr( $prvi, 1 ) ); ?></p>
 				<?php foreach ( $odstavki as $o ) : ?>
 					<p class="tx"><?php echo esc_html( $o ); ?></p>
@@ -410,4 +415,110 @@ function car_zgodbe_tablice( array $kategorije, string $pfx ): string {
 		);
 	}
 	return $html;
+}
+
+/**
+ * Preklop med pogledoma »Knjiga« (privzeto) in »Seznam« (klasičen blog).
+ */
+function car_zgodbe_preklop( bool $seznam ): string {
+	$osnova = remove_query_arg( array( 'pogled', 'kat', 'str' ) );
+	$moznosti = array(
+		'knjiga' => array( __( 'Knjiga', 'car-modrosti' ), $osnova, '<path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1Z"/><path d="M12 6v14"/>' ),
+		'seznam' => array( __( 'Seznam', 'car-modrosti' ), add_query_arg( 'pogled', 'seznam', $osnova ), '<rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>' ),
+	);
+	$html = '<nav class="zg-preklop" aria-label="' . esc_attr__( 'Način prikaza', 'car-modrosti' ) . '">';
+	foreach ( $moznosti as $kljuc => $m ) {
+		$na    = ( 'seznam' === $kljuc ) === $seznam;
+		$html .= '<a href="' . esc_url( $m[1] ) . '"' . ( $na ? ' aria-current="page" class="on"' : '' ) . '><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $m[2] . '</svg><span class="zg-pt">' . esc_html( $m[0] ) . '</span></a>';
+	}
+	return $html . '</nav>';
+}
+
+/**
+ * Klasičen blog pogled: kartice zgodb s sliko, filter po kategorijah, listanje po straneh.
+ */
+function car_zgodbe_seznam_html(): string {
+	$kategorije = car_zgodbe_kategorije();
+	$izbrana    = isset( $_GET['kat'] ) ? sanitize_title( wp_unslash( $_GET['kat'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	$stran      = isset( $_GET['str'] ) ? max( 1, (int) $_GET['str'] ) : 1; // phpcs:ignore WordPress.Security.NonceVerification
+	$osnova     = add_query_arg( 'pogled', 'seznam', remove_query_arg( array( 'pogled', 'kat', 'str' ) ) );
+	$naslov_vseh = car_zgodbe_nadrejena() ? car_zgodbe_nadrejena()->name : __( 'Zgodbe', 'car-modrosti' );
+	$ids        = wp_list_pluck( $kategorije, 'term_id' );
+	$kat        = null;
+	foreach ( $kategorije as $k ) {
+		if ( $k->slug === $izbrana ) {
+			$kat = $k;
+		}
+	}
+	$q = new WP_Query(
+		array(
+			'post_type'      => 'post',
+			'post_status'    => 'publish',
+			'category__in'   => $kat ? array( $kat->term_id ) : ( $ids ?: array( 0 ) ),
+			'posts_per_page' => 9,
+			'paged'          => $stran,
+		)
+	);
+
+	ob_start();
+	?>
+	<ul class="zgs-kat" role="list">
+		<li><a href="<?php echo esc_url( $osnova ); ?>"<?php echo $kat ? '' : ' aria-current="page"'; ?>><?php esc_html_e( 'Vse zgodbe', 'car-modrosti' ); ?></a></li>
+		<?php foreach ( $kategorije as $k ) : ?>
+			<li><a href="<?php echo esc_url( add_query_arg( 'kat', $k->slug, $osnova ) ); ?>"<?php echo $kat && $kat->term_id === $k->term_id ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $k->name ); ?></a></li>
+		<?php endforeach; ?>
+	</ul>
+	<?php if ( $q->have_posts() ) : ?>
+		<ul class="zgs-mreza" role="list">
+			<?php
+			foreach ( $q->posts as $post ) :
+				$kat_p = null;
+				foreach ( get_the_category( $post->ID ) as $c ) {
+					if ( in_array( $c->term_id, $ids, true ) ) {
+						$kat_p = $c;
+						break;
+					}
+				}
+				$odlomek = car_zgodbe_odlomek( $post, 26 );
+				?>
+				<li class="zgs-k">
+					<a href="<?php echo esc_url( get_permalink( $post ) ); ?>">
+						<span class="zgs-slika<?php echo has_post_thumbnail( $post ) ? '' : ' brez'; ?>" aria-hidden="true">
+							<?php if ( has_post_thumbnail( $post ) ) : ?>
+								<?php echo get_the_post_thumbnail( $post, 'medium_large', array( 'alt' => '', 'loading' => 'lazy', 'decoding' => 'async' ) ); ?>
+							<?php else : ?>
+								<span class="zgs-ime"><?php echo esc_html( $kat_p ? $kat_p->name : $naslov_vseh ); ?></span>
+							<?php endif; ?>
+						</span>
+						<span class="zgs-telo">
+							<span class="zgs-meta"><?php echo esc_html( $kat_p ? $kat_p->name : '' ); ?><?php echo $kat_p ? ' · ' : ''; ?><?php echo esc_html( get_the_date( 'j. n. Y', $post ) ); ?></span>
+							<span class="zgs-naslov"><?php echo esc_html( get_the_title( $post ) ); ?></span>
+							<span class="zgs-odlomek"><?php echo esc_html( implode( ' ', $odlomek ) ); ?></span>
+							<span class="zgs-vec"><?php esc_html_e( 'Preberi zgodbo', 'car-modrosti' ); ?> →</span>
+						</span>
+					</a>
+				</li>
+			<?php endforeach; ?>
+		</ul>
+		<?php if ( $q->max_num_pages > 1 ) : ?>
+			<nav class="zgs-strani" aria-label="<?php esc_attr_e( 'Strani', 'car-modrosti' ); ?>">
+				<?php
+				echo paginate_links( // phpcs:ignore WordPress.Security.EscapeOutput
+					array(
+						'base'      => add_query_arg( 'str', '%#%', $kat ? add_query_arg( 'kat', $kat->slug, $osnova ) : $osnova ),
+						'format'    => '',
+						'current'   => $stran,
+						'total'     => (int) $q->max_num_pages,
+						'prev_text' => '‹',
+						'next_text' => '›',
+					)
+				);
+				?>
+			</nav>
+		<?php endif; ?>
+	<?php else : ?>
+		<p class="zgs-prazno"><?php esc_html_e( 'Tu bodo kmalu nove zgodbe.', 'car-modrosti' ); ?></p>
+	<?php endif; ?>
+	<?php
+	return (string) ob_get_clean();
 }

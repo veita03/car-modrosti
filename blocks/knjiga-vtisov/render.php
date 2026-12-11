@@ -24,13 +24,11 @@ $zahtevana  = isset( $_GET['pisma'] ) ? absint( $_GET['pisma'] ) : 1;
 
 $povezava = get_permalink( car_vtisi_stran_id() );
 $mod_hash = car_vtisi_mod_hash_iz( $_GET ); // phpcs:ignore WordPress.Security.NonceVerification
-$skrinja_src = get_theme_file_uri( 'assets/images/portal/predmet-vtisi.webp' );
-// Skrinja z leseno tablico »Skrinja vtisov« (enako kot na naslovnici); tablica prekrije spodnji rob slike.
+$skrinja_src = get_theme_file_uri( 'assets/images/portal/predmet-vtisi-velika.webp' );
+// Cela skrinja z njeno originalno desko; napis »Skrinja vtisov« je vžgan v desko (besedilo, ne slika).
 $skrinja = static function ( bool $lena = false ) use ( $skrinja_src ): string {
-	$ime = __( 'Skrinja vtisov', 'car-modrosti' );
-	return '<div class="vt-skrinja" aria-hidden="true"><img src="' . esc_url( $skrinja_src ) . '" width="686" height="184" alt=""' . ( $lena ? ' loading="lazy"' : '' ) . ' decoding="async">'
-		. '<span class="vt-tabla">' . car_modrosti_deska_svg( 60 + 11 * mb_strlen( $ime ), 52, 'n', crc32( 'vt-skrinja' ), array( 'pfx' => 'vt', 'les' => 1 ) )
-		. '<span class="vt-tabla-t">' . esc_html( $ime ) . car_modrosti_srcek() . '</span></span></div>';
+	return '<div class="vt-skrinja" aria-hidden="true"><img src="' . esc_url( $skrinja_src ) . '" width="708" height="346" alt=""' . ( $lena ? ' loading="lazy"' : '' ) . ' decoding="async">'
+		. '<span class="vt-napis">' . esc_html__( 'Skrinja vtisov', 'car-modrosti' ) . car_modrosti_srcek() . '</span></div>';
 };
 $akcija   = admin_url( 'admin-post.php' );
 

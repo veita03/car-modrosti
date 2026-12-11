@@ -17,7 +17,8 @@ $nadrejena  = $podatki['nadrejena'];
 $naslov     = $nadrejena ? $nadrejena->name : __( 'Zgodbe', 'car-modrosti' );
 $ime_strani = get_bloginfo( 'name' ) ?: 'Čar modrosti';
 
-$zrno = '<svg class="grain" aria-hidden="true" focusable="false"><rect width="100%" height="100%" filter="url(#zgrain)"/></svg>';
+// Zrnatost papirja je ena majhna ponavljajoča se slika (CSS), ne SVG filter na vsaki strani – listanje je zato gladko tudi na telefonu.
+$zrno = '<span class="grain" aria-hidden="true"></span>';
 
 /**
  * Ena stran (ploskev) knjige.
@@ -70,16 +71,36 @@ $puscice = static function (): string {
 		. '<button type="button" class="nb nx" aria-label="' . esc_attr__( 'Naslednja stran', 'car-modrosti' ) . '">›</button></div>';
 };
 
+$seznam = isset( $_GET['pogled'] ) && 'seznam' === $_GET['pogled']; // phpcs:ignore WordPress.Security.NonceVerification
+
+if ( $seznam ) :
+	$wrapper = get_block_wrapper_attributes( array( 'class' => 'zg zg--seznam' ) );
+	?>
+<section <?php echo $wrapper; // phpcs:ignore WordPress.Security.EscapeOutput ?> aria-label="<?php echo esc_attr( $naslov ); ?>">
+	<div class="zg-bg" aria-hidden="true"></div>
+	<div class="zg-shade" aria-hidden="true"></div>
+	<div class="zgs">
+		<div class="zgs-glava">
+			<h1 class="zgs-h1"><?php echo esc_html( $naslov ); ?></h1>
+			<?php echo car_zgodbe_preklop( true ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+		</div>
+		<?php echo car_zgodbe_seznam_html(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+	</div>
+</section>
+	<?php
+	return;
+endif;
+
 $wrapper = get_block_wrapper_attributes( array( 'class' => 'zg' ) );
 ?>
 <section <?php echo $wrapper; // phpcs:ignore WordPress.Security.EscapeOutput ?> aria-label="<?php echo esc_attr( $naslov ); ?>">
-	<svg width="0" height="0" class="zg-defs" aria-hidden="true" focusable="false"><filter id="zgrain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .38  0 0 0 0 .26  0 0 0 0 .12  0 0 0 .7 0"/></filter></svg>
 	<div class="zg-bg" aria-hidden="true"></div>
 	<div class="zg-shade" aria-hidden="true"></div>
 
 	<div class="zg-vrsta">
 		<h1 class="zg-h1"><?php echo esc_html( $naslov ); ?></h1>
 		<div class="zg-orodja">
+			<?php echo car_zgodbe_preklop( false ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<button type="button" class="zg-kazalo-gumb" aria-controls="zg-kazipot" aria-expanded="false"><?php esc_html_e( 'Kazalo', 'car-modrosti' ); ?></button>
 		</div>
 	</div>

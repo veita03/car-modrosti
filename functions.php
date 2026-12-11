@@ -81,3 +81,21 @@ add_action(
 	},
 	1
 );
+
+/**
+ * Vse CSS/JS datoteke teme (tudi blokov) dobijo različico po času spremembe datoteke,
+ * da obiskovalci po vsaki objavi takoj dobijo novo različico (brez starega predpomnilnika).
+ */
+function car_modrosti_sveza_razlicica( string $src ): string {
+	$osnova = get_template_directory_uri();
+	if ( 0 !== strpos( $src, $osnova ) ) {
+		return $src;
+	}
+	$pot = get_template_directory() . substr( (string) wp_parse_url( $src, PHP_URL_PATH ), strlen( (string) wp_parse_url( $osnova, PHP_URL_PATH ) ) );
+	if ( is_file( $pot ) ) {
+		$src = add_query_arg( 'ver', (string) filemtime( $pot ), remove_query_arg( 'ver', $src ) );
+	}
+	return $src;
+}
+add_filter( 'style_loader_src', 'car_modrosti_sveza_razlicica', 20 );
+add_filter( 'script_loader_src', 'car_modrosti_sveza_razlicica', 20 );

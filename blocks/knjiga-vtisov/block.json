@@ -12,5 +12,5 @@
 	"style": "file:./style.css",
 	"viewScript": "file:./view.js",
 	"render": "file:./render.php",
-	"version": "1.1.0"
+	"version": "1.2.0"
 }

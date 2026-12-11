@@ -2,7 +2,7 @@
 ( function () {
 	'use strict';
 
-	document.querySelectorAll( '.zg' ).forEach( function ( root ) {
+	document.querySelectorAll( '.zg:not(.zg--seznam)' ).forEach( function ( root ) {
 		var knjige = Array.prototype.slice.call( root.querySelectorAll( '.zg-knjiga' ) );
 		var kompleti = Array.prototype.slice.call( root.querySelectorAll( '.zg-set' ) );
 		var aktiven = kompleti.find( function ( k ) { return ! k.hidden; } ) || kompleti[ 0 ];
@@ -71,6 +71,7 @@
 			function pocisti( el ) {
 				el.style.transform = '';
 				el.style.opacity = '';
+				el.style.willChange = '';
 				setTimeout( function () {
 					Array.prototype.forEach.call( ploskve( el ), function ( f ) { f.style.visibility = ''; } );
 				}, 1150 );
@@ -97,12 +98,22 @@
 					okvir.classList.add( 'vlecem' );
 					try { okvir.setPointerCapture( e.pointerId ); } catch ( err ) {}
 					z.el.style.zIndex = String( k.listi.length * 3 );
+					z.el.style.willChange = 'transform';
 					Array.prototype.forEach.call( ploskve( z.el ), function ( f ) { f.style.visibility = 'visible'; } );
 					if ( ! dve ) { z.el.style.visibility = 'visible'; }
 				}
-				e.preventDefault();
+				if ( e.cancelable ) { e.preventDefault(); }
 				z.p = Math.max( 0, Math.min( 1, ( z.smer > 0 ? -dx : dx ) / z.sirina ) );
-				narisi( z.p );
+				z.zadnjiX = e.clientX;
+				z.zadnjiT = e.timeStamp;
+				// Risanje največ enkrat na sličico (gladko tudi na počasnejših telefonih).
+				if ( ! z.okvircek ) {
+					var zz = z;
+					z.okvircek = requestAnimationFrame( function () {
+						zz.okvircek = 0;
+						if ( z === zz ) { narisi( zz.p ); }
+					} );
+				}
 			} );
 
 			function konec( e ) {
@@ -112,6 +123,7 @@
 				if ( ! d.aktivno ) { return; }
 				poVlecenju = true;
 				setTimeout( function () { poVlecenju = false; }, 0 );
+				if ( d.okvircek ) { cancelAnimationFrame( d.okvircek ); }
 				var hitrost = Math.abs( e.clientX - d.x ) / Math.max( 1, Date.now() - d.t );
 				var obrni = 'pointercancel' !== e.type && ( d.p > 0.35 || ( d.p > 0.06 && hitrost > 0.45 ) );
 				okvir.classList.remove( 'vlecem' );
