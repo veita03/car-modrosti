@@ -1,6 +1,6 @@
 <?php
 /**
- * Knjiga vtisov – »Pisma v skrinjici«.
+ * Skrinja vtisov (prej Knjiga vtisov) – »Pisma v skrinjici«.
  *
  * Levo: pismo »Draga Čar modrosti,« (obrazec) ali zahvala po oddaji.
  * Desno: skrinjica – pisčeva še neodobrena pisma, odobrena pisma (najnovejša najprej) in listanje.
@@ -24,7 +24,14 @@ $zahtevana  = isset( $_GET['pisma'] ) ? absint( $_GET['pisma'] ) : 1;
 
 $povezava = get_permalink( car_vtisi_stran_id() );
 $mod_hash = car_vtisi_mod_hash_iz( $_GET ); // phpcs:ignore WordPress.Security.NonceVerification
-$skrinja  = get_theme_file_uri( 'assets/images/portal/predmet-vtisi.webp' );
+$skrinja_src = get_theme_file_uri( 'assets/images/portal/predmet-vtisi.webp' );
+// Skrinja z leseno tablico »Skrinja vtisov« (enako kot na naslovnici); tablica prekrije spodnji rob slike.
+$skrinja = static function ( bool $lena = false ) use ( $skrinja_src ): string {
+	$ime = __( 'Skrinja vtisov', 'car-modrosti' );
+	return '<div class="vt-skrinja" aria-hidden="true"><img src="' . esc_url( $skrinja_src ) . '" width="686" height="184" alt=""' . ( $lena ? ' loading="lazy"' : '' ) . ' decoding="async">'
+		. '<span class="vt-tabla">' . car_modrosti_deska_svg( 60 + 11 * mb_strlen( $ime ), 52, 'n', crc32( 'vt-skrinja' ), array( 'pfx' => 'vt', 'les' => 1 ) )
+		. '<span class="vt-tabla-t">' . esc_html( $ime ) . car_modrosti_srcek() . '</span></span></div>';
+};
 $akcija   = admin_url( 'admin-post.php' );
 
 $osnutek = array(
@@ -127,7 +134,7 @@ $wrapper = get_block_wrapper_attributes(
 	)
 );
 ?>
-<section <?php echo $wrapper; // phpcs:ignore WordPress.Security.EscapeOutput ?> aria-label="<?php esc_attr_e( 'Knjiga vtisov', 'car-modrosti' ); ?>">
+<section <?php echo $wrapper; // phpcs:ignore WordPress.Security.EscapeOutput ?> aria-label="<?php esc_attr_e( 'Skrinja vtisov', 'car-modrosti' ); ?>">
 	<div class="vt-levo">
 		<?php if ( 'poslan' === $stanje ) : ?>
 			<div class="vt-karta vt-hvala" id="pisi" role="status">
@@ -228,7 +235,7 @@ $wrapper = get_block_wrapper_attributes(
 					</li>
 				<?php endforeach; ?>
 			</ol>
-			<img class="vt-skrinja" src="<?php echo esc_url( $skrinja ); ?>" width="524" height="177" alt="" loading="lazy" decoding="async">
+			<?php echo $skrinja( true ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<?php if ( $strani > 1 ) : ?>
 				<nav class="vt-listaj" aria-label="<?php esc_attr_e( 'Listanje po pismih', 'car-modrosti' ); ?>">
 					<?php if ( $stran > 1 ) : ?>
@@ -246,11 +253,11 @@ $wrapper = get_block_wrapper_attributes(
 			<?php endif; ?>
 			<p class="vt-najava screen-reader-text" aria-live="polite"></p>
 		<?php elseif ( $moja ) : ?>
-			<img class="vt-skrinja" src="<?php echo esc_url( $skrinja ); ?>" width="524" height="177" alt="" decoding="async">
+			<?php echo $skrinja(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<p class="vt-opis vt-sredina"><?php esc_html_e( 'Drugih pisem še ni – vaše bo prvo v skrinjici.', 'car-modrosti' ); ?></p>
 		<?php else : ?>
 			<div class="vt-prazna">
-				<img class="vt-skrinja" src="<?php echo esc_url( $skrinja ); ?>" width="524" height="177" alt="" decoding="async">
+				<?php echo $skrinja(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 				<h3 class="vt-naslov"><?php esc_html_e( 'Skrinjica je še prazna.', 'car-modrosti' ); ?></h3>
 				<p class="vt-opis"><?php esc_html_e( 'Bodite prvi, ki vanjo položi pismo.', 'car-modrosti' ); ?></p>
 				<?php if ( 'poslan' !== $stanje ) : ?>

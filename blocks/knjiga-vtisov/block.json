@@ -2,15 +2,15 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "car-modrosti/knjiga-vtisov",
-	"title": "Knjiga vtisov – pisma v skrinjici",
+	"title": "Skrinja vtisov – pisma v skrinjici",
 	"category": "theme",
 	"icon": "email-alt",
-	"description": "Obrazec za vtis (pismo) in odobrena pisma iz skrinjice, najnovejša najprej. Pisma urejate v Komentarji › Knjiga vtisov.",
+	"description": "Obrazec za vtis (pismo) in odobrena pisma iz skrinjice, najnovejša najprej. Pisma urejate v Komentarji › Skrinja vtisov.",
 	"textdomain": "car-modrosti",
 	"supports": { "html": false, "multiple": false, "align": [ "wide", "full" ] },
 	"attributes": { "align": { "type": "string", "default": "wide" } },
 	"style": "file:./style.css",
 	"viewScript": "file:./view.js",
 	"render": "file:./render.php",
-	"version": "1.0.0"
+	"version": "1.1.0"
 }

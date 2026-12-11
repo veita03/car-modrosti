@@ -359,12 +359,14 @@
 	position: relative;
 	z-index: 1;
 	display: inline-flex;
-	margin-top: -.55em;
+	margin-top: var(--tm, -.55em);
 	font-size: var(--fs);
 	filter: drop-shadow(0 .25em .2em rgba(40, 24, 8, .35));
-	transform: rotate(var(--r, -1.5deg));
+	transform: translateX(var(--tx, 0)) rotate(var(--r, -1.5deg));
 }
 .ob:nth-child(even) .ob-tabla { --r: 1.8deg; }
+/* Skrinja: spodnji rob (kjer je bila v izvirni sliki narisana tablica) mehko izzveni pod našo tablico. */
+.ob--vtisi img { -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 98%); mask-image: linear-gradient(180deg, #000 62%, transparent 98%); }
 .ob-tabla .kp-pl { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .ob-t {
 	position: relative;

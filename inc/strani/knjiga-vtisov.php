@@ -38,6 +38,37 @@ function car_vtisi_stran_id(): int {
 }
 
 /**
+ * Enkratno preimenovanje strani »Knjiga vtisov« v »Skrinja vtisov« (tudi na živi strani ob objavi teme).
+ * Naslov in meni se spremenita, povezava /knjiga-vtisov/ ostane ista.
+ */
+add_action(
+	'init',
+	static function (): void {
+		if ( get_option( 'car_vtisi_preimenovano' ) ) {
+			return;
+		}
+		$stran = get_page_by_path( CAR_VTISI_POT );
+		if ( $stran && 'Knjiga vtisov' === $stran->post_title ) {
+			wp_update_post(
+				array(
+					'ID'         => $stran->ID,
+					'post_title' => 'Skrinja vtisov',
+				)
+			);
+		}
+		foreach ( wp_get_nav_menus() as $meni ) {
+			foreach ( (array) wp_get_nav_menu_items( $meni->term_id ) as $el ) {
+				if ( 'Knjiga vtisov' === $el->title && ! empty( $el->db_id ) ) {
+					wp_update_post( array( 'ID' => (int) $el->db_id, 'post_title' => 'Skrinja vtisov' ) );
+				}
+			}
+		}
+		update_option( 'car_vtisi_preimenovano', 1, false );
+	},
+	20
+);
+
+/**
  * Ali komentar pripada knjigi vtisov.
  */
 function car_vtisi_je_vtis( $komentar ): bool {
@@ -448,7 +479,7 @@ add_action(
 );
 
 /* ==========================================================
-   Skrbništvo: Komentarji › Knjiga vtisov
+   Skrbništvo: Komentarji › Skrinja vtisov
    ========================================================== */
 
 add_action(
@@ -465,13 +496,13 @@ add_action(
 				'count'   => true,
 			)
 		);
-		$oznaka = __( 'Knjiga vtisov', 'car-modrosti' );
+		$oznaka = __( 'Skrinja vtisov', 'car-modrosti' );
 		if ( $caka ) {
 			$oznaka .= sprintf( ' <span class="awaiting-mod count-%1$d"><span class="pending-count">%1$d</span></span>', $caka );
 		}
 		add_submenu_page(
 			'edit-comments.php',
-			__( 'Knjiga vtisov', 'car-modrosti' ),
+			__( 'Skrinja vtisov', 'car-modrosti' ),
 			$oznaka,
 			'moderate_comments',
 			'edit-comments.php?p=' . $id . ( $caka ? '&comment_status=moderated' : '' )
@@ -490,7 +521,7 @@ add_filter(
 		}
 		$kraj   = (string) get_comment_meta( $komentar->comment_ID, 'car_vtis_kraj', true );
 		$primer = get_comment_meta( $komentar->comment_ID, 'car_vtis_primer', true );
-		$glava  = '<p style="margin:0 0 .4em;color:#5F6B2E"><strong>' . esc_html__( 'Knjiga vtisov', 'car-modrosti' ) . '</strong>';
+		$glava  = '<p style="margin:0 0 .4em;color:#5F6B2E"><strong>' . esc_html__( 'Skrinja vtisov', 'car-modrosti' ) . '</strong>';
 		if ( '' !== $kraj ) {
 			$glava .= ' · ' . esc_html__( 'kraj ali vloga:', 'car-modrosti' ) . ' ' . esc_html( $kraj );
 		}
@@ -514,7 +545,7 @@ add_action(
 		}
 		add_meta_box(
 			'car-vtis-kraj',
-			__( 'Knjiga vtisov – podpis', 'car-modrosti' ),
+			__( 'Skrinja vtisov – podpis', 'car-modrosti' ),
 			static function ( $k ) {
 				wp_nonce_field( 'car_vtis_kraj_' . $k->comment_ID, '_car_vtis_kraj_nonce' );
 				printf(

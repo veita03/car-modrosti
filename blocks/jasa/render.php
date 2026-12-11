@@ -33,15 +33,16 @@ $wrapper = get_block_wrapper_attributes( array( 'class' => 'jasa jasa--' . $slog
 // Predmeti portala (iz dizajna »5 · Čarobni portal«). x/y/w = položaj in širina slike v px na platnu
 // 1440 × 900, mx/my/mw pa na mobilnem platnu 390 × 720. Pod sliko je naša lesena tablica s pravim napisom
 // (enaka kot v meniju in na kažipotu). »brez_table« = slika že ima napis (koledar), tablice ni.
+// tm/tx = kako daleč tablica prekrije sliko in zamik v desno (tam, kjer je bila v izvirni sliki narisana tablica).
 $portal = array(
-	'zgodbe'      => array( 'img' => 'predmet-zgodbe', 'iw' => 665, 'ih' => 225, 'x' => 295, 'y' => 198, 'w' => 200, 'mx' => 16, 'my' => 144, 'mw' => 120 ),
-	'trgovinica'  => array( 'img' => 'predmet-trgovinica', 'iw' => 359, 'ih' => 315, 'x' => 987, 'y' => 182, 'w' => 115, 'mx' => 274, 'my' => 112, 'mw' => 82 ),
-	'ustvarjanje' => array( 'img' => 'predmet-ustvarjanje', 'iw' => 367, 'ih' => 405, 'x' => 972, 'y' => 455, 'w' => 118, 'mx' => 283, 'my' => 404, 'mw' => 80 ),
-	'ideje'       => array( 'img' => 'predmet-ideje', 'iw' => 374, 'ih' => 404, 'x' => 671, 'y' => 650, 'w' => 98, 'mx' => 153, 'my' => 507, 'mw' => 84 ),
+	'zgodbe'      => array( 'img' => 'predmet-zgodbe', 'iw' => 718, 'ih' => 272, 'x' => 295, 'y' => 198, 'w' => 200, 'mx' => 16, 'my' => 144, 'mw' => 120, 'tm' => '-.9em', 'tx' => '1em' ),
+	'trgovinica'  => array( 'img' => 'predmet-trgovinica', 'iw' => 374, 'ih' => 322, 'x' => 987, 'y' => 186, 'w' => 115, 'mx' => 274, 'my' => 112, 'mw' => 82 ),
+	'ustvarjanje' => array( 'img' => 'predmet-ustvarjanje', 'iw' => 365, 'ih' => 408, 'x' => 972, 'y' => 455, 'w' => 118, 'mx' => 283, 'my' => 404, 'mw' => 80 ),
+	'ideje'       => array( 'img' => 'predmet-ideje', 'iw' => 320, 'ih' => 473, 'x' => 364, 'y' => 451, 'w' => 92, 'mx' => 32, 'my' => 390, 'mw' => 70 ),
 	'dogodki'     => array( 'img' => 'dogodki', 'iw' => 448, 'ih' => 388, 'x' => 645, 'y' => 25, 'w' => 150, 'mx' => 135, 'my' => 14, 'mw' => 120, 'brez_table' => true ),
 	'misli'       => array( 'x' => 507, 'y' => 668, 'w' => 150, 'mx' => 30, 'my' => 566, 'mw' => 130 ),
 	'povejte'     => array( 'x' => 262, 'y' => 512, 'w' => 250, 'mx' => 8, 'my' => 476, 'mw' => 170 ),
-	'vtisi'       => array( 'img' => 'predmet-vtisi', 'iw' => 524, 'ih' => 177, 'x' => 322, 'y' => 525, 'w' => 176, 'mx' => 12, 'my' => 452, 'mw' => 118 ),
+	'vtisi'       => array( 'img' => 'predmet-vtisi', 'iw' => 686, 'ih' => 184, 'x' => 595, 'y' => 668, 'w' => 250, 'mx' => 117, 'my' => 532, 'mw' => 156 ),
 );
 $pc = static fn( float $v, float $od ): string => round( $v / $od * 100, 3 ) . '%';
 ?>
@@ -66,7 +67,7 @@ $pc = static fn( float $v, float $od ): string => round( $v / $od * 100, 3 ) . '
 					$t     = $tocke[ $id ];
 					$sirina = 60 + 11 * mb_strlen( $t['label'] ) + ( empty( $t['video'] ) ? 0 : 30 );
 					?>
-					<a class="ob<?php echo empty( $p['img'] ) ? ' ob--tabla' : ''; ?>" href="<?php echo esc_url( $t['url'] ); ?>" style="--x:<?php echo esc_attr( $pc( $p['x'], 1440 ) ); ?>;--y:<?php echo esc_attr( $pc( $p['y'], 900 ) ); ?>;--w:<?php echo esc_attr( $pc( $p['w'], 1440 ) ); ?>;--mx:<?php echo esc_attr( $pc( $p['mx'], 390 ) ); ?>;--my:<?php echo esc_attr( $pc( $p['my'], 720 ) ); ?>;--mw:<?php echo esc_attr( $pc( $p['mw'], 390 ) ); ?>">
+					<a class="ob ob--<?php echo esc_attr( $id ); ?><?php echo empty( $p['img'] ) ? ' ob--tabla' : ''; ?>" href="<?php echo esc_url( $t['url'] ); ?>" style="--x:<?php echo esc_attr( $pc( $p['x'], 1440 ) ); ?>;--y:<?php echo esc_attr( $pc( $p['y'], 900 ) ); ?>;--w:<?php echo esc_attr( $pc( $p['w'], 1440 ) ); ?>;--mx:<?php echo esc_attr( $pc( $p['mx'], 390 ) ); ?>;--my:<?php echo esc_attr( $pc( $p['my'], 720 ) ); ?>;--mw:<?php echo esc_attr( $pc( $p['mw'], 390 ) ); ?><?php echo empty( $p['tm'] ) ? '' : ';--tm:' . esc_attr( $p['tm'] ); ?><?php echo empty( $p['tx'] ) ? '' : ';--tx:' . esc_attr( $p['tx'] ); ?>">
 						<?php if ( ! empty( $p['img'] ) ) : ?>
 							<img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/portal/' . $p['img'] . '.webp' ) ); ?>" width="<?php echo (int) $p['iw']; ?>" height="<?php echo (int) $p['ih']; ?>" alt="" decoding="async">
 						<?php endif; ?>

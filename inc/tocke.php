@@ -107,11 +107,11 @@ function car_modrosti_tocke(): array {
 			'kp'    => array( 230, 108, -2.5 ),
 		),
 		'vtisi'       => array(
-			'label' => 'Knjiga vtisov',
+			'label' => 'Skrinja vtisov',
 			'thing' => 'skrinjica',
 			'x' => 13.9, 'y' => 81.3, 'w' => 20.6, 'h' => 18,
 			'text'  => 'Preberite, kaj so ob obisku zapisali drugi, in dodajte svoj vtis.',
-			'cta'   => 'Odpri knjigo vtisov',
+			'cta'   => 'Odpri skrinjo vtisov',
 			'pot'   => 'knjiga-vtisov',
 			'kp'    => array( 293, 13, 2.5 ),
 		),
