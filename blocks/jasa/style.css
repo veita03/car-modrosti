@@ -452,19 +452,20 @@
 
 @media (max-width: 760px) {
 	/* Mirno ozadje brez lučke (izrez iz namiznega), da predmeti bolj izstopajo. */
-	.portal { min-height: calc(100svh - var(--wp-admin--admin-bar--height, 0px)); align-items: flex-start; background-image: url(../../assets/images/portal-ozadje-mobilno.jpg); background-position: center bottom; }
+	.portal { min-height: calc(100svh - var(--wp-admin--admin-bar--height, 0px)); align-items: center; background-image: url(../../assets/images/portal-ozadje-mobilno.jpg); background-position: center bottom; }
 	.portal::before { background: linear-gradient(180deg, rgba(255, 246, 222, .28), rgba(255, 246, 222, .12) 55%, rgba(80, 60, 20, .12)); }
-	.portal-oder { --fs: 4.6cqw; min-width: 0; width: 100%; max-width: 480px; aspect-ratio: 390 / 820; }
+	/* Oder se vedno v celoti vidi na enem zaslonu: širina se prilagodi višini zaslona, ozadje (.portal) pa pokrije vse. */
+	.portal-oder { --fs: 4.6cqw; min-width: 0; width: min(100%, 480px, calc((100svh - var(--wp-admin--admin-bar--height, 0px)) * 390 / 720)); max-width: none; aspect-ratio: 390 / 720; }
 	.portal .ob { left: var(--mx); top: var(--my); width: var(--mw); filter: drop-shadow(0 8px 7px rgba(60, 40, 10, .35)); }
 	.portal .ob:hover, .portal .ob:focus-visible { transform: translateY(-4px) scale(1.04); }
 	.portal-krog {
-		left: 17.95%; top: 33.54%; width: 64.1%;
+		left: 17.95%; top: 26.53%; width: 64.1%;
 		border-width: 2px;
 		box-shadow: 0 0 0 6px rgba(255, 240, 200, .35), 0 0 34px rgba(255, 214, 130, .6), inset 0 0 34px rgba(255, 214, 130, .45);
 	}
-	.portal-napis { left: 28.85%; top: 37.8%; width: 42.3%; }
-	.portal-slogan { left: 24%; right: 24%; top: 53.2%; font-size: clamp(14px, 4.1cqw, 19px); }
-	.portal-gumbi { top: 92.4%; gap: 10px; }
+	.portal-napis { left: 28.85%; top: 31.39%; width: 42.3%; }
+	.portal-slogan { left: 24%; right: 24%; top: 48.89%; font-size: clamp(14px, 4.1cqw, 19px); }
+	.portal-gumbi { top: 90.3%; gap: 10px; }
 	.portal-pill { min-height: 46px; padding: 0 22px 3px; font-size: 22px; }
 
 	.portal-meni {
