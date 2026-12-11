@@ -1,0 +1,71 @@
+/* Donacija – znesek in koda UPN QR */
+.car-donacija {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 250px;
+	gap: 1.6rem 2.2rem;
+	align-items: start;
+	box-sizing: border-box;
+	padding: 2rem 2rem 2.2rem;
+	border: 2px solid #D7B57A;
+	border-radius: 22px;
+	background: radial-gradient(ellipse at 80% 0%, rgba(255, 236, 190, .85), rgba(255, 236, 190, 0) 60%), #FFF6E0;
+	box-shadow: 0 10px 26px rgba(90, 53, 25, .14), inset 0 0 40px rgba(215, 181, 122, .22);
+	font-family: var(--wp--preset--font-family--lora);
+	color: var(--car-crnilo, #3B3A1E);
+}
+.car-donacija--kmalu { display: block; text-align: center; font-style: italic; }
+.car-donacija-opozorilo {
+	grid-column: 1 / -1; margin: 0; padding: .7rem 1rem; border: 1px dashed #B88A47; border-radius: 10px;
+	background: #FCEBC0; font-size: .95rem;
+}
+.car-donacija-naslov { margin: 0 0 .4rem; font-family: var(--wp--preset--font-family--caveat); font-weight: 700; font-size: 2.3rem; line-height: 1.05; }
+.car-donacija-uvod { margin: 0 0 1.3rem; }
+.car-donacija-zneski { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; padding: 0; border: 0; }
+.car-znesek {
+	min-width: 4.6rem; min-height: 48px; padding: 0 1.1rem; border: 2px solid #C99E66; border-radius: 999px;
+	background: #FFFBF1; color: inherit; font: 600 1.1rem var(--wp--preset--font-family--lora); cursor: pointer;
+	transition: background .15s, border-color .15s, color .15s;
+}
+.car-znesek:hover { border-color: #8A5A2E; }
+.car-znesek[aria-pressed="true"] { background: #5A3519; border-color: #5A3519; color: #FFF3DF; }
+.car-znesek:focus-visible, .car-znesek-drug input:focus-visible, .car-kopiraj:focus-visible, .car-qr-shrani:focus-visible { outline: 3px solid #E0A85A; outline-offset: 2px; }
+.car-znesek-drug { position: relative; display: inline-flex; flex: 1 1 9.5rem; max-width: 12rem; align-items: center; }
+.car-znesek-drug input {
+	width: 100%; min-height: 48px; box-sizing: border-box; padding: 0 2.1rem 0 1.1rem; border: 2px solid #C99E66; border-radius: 999px;
+	background: #FFFBF1; color: inherit; font: 600 1.1rem var(--wp--preset--font-family--lora);
+}
+.car-znesek-drug input::placeholder { color: #8A7A5A; font-weight: 400; }
+.car-znesek-drug span { position: absolute; right: 1rem; font-weight: 600; pointer-events: none; }
+.car-donacija-napaka { margin: .6rem 0 0; color: #A92E1E; font-size: .95rem; }
+.car-donacija-podatki { margin: 1.6rem 0 0; padding: 0; border-top: 1px solid rgba(138, 90, 46, .3); }
+.car-donacija-podatki > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: .1rem; padding: .55rem 0; border-bottom: 1px solid rgba(138, 90, 46, .3); }
+.car-donacija-podatki dt { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: #6A5F3C; }
+.car-donacija-podatki dd { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.car-kopiraj {
+	flex: none; min-height: 36px; padding: 0 .85rem; border: 1.5px solid #C99E66; border-radius: 999px; background: transparent;
+	color: #5A3519; font: 500 .85rem var(--wp--preset--font-family--lora); cursor: pointer;
+}
+.car-kopiraj:hover { background: #F6E6C4; }
+.car-kopiraj.ok { background: #4E6B2E; border-color: #4E6B2E; color: #FFF3DF; }
+.car-donacija-qr { display: flex; flex-direction: column; align-items: center; gap: .7rem; margin: 0; text-align: center; }
+.car-qr-papir { position: relative; padding: 14px; border-radius: 16px; background: #fff; box-shadow: 0 10px 24px rgba(60, 40, 10, .22), 0 0 0 1px rgba(138, 90, 46, .18); }
+.car-qr-papir canvas { display: block; width: 220px; height: 220px; image-rendering: pixelated; }
+.brez-zneska .car-qr-papir canvas { opacity: .15; }
+.car-qr-primer {
+	position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-14deg); padding: .2rem 1rem; border: 3px solid #A92E1E; border-radius: 8px;
+	background: rgba(255, 246, 224, .92); color: #A92E1E; font: 700 2rem var(--wp--preset--font-family--caveat); letter-spacing: .04em; text-transform: uppercase;
+}
+.car-donacija-qr figcaption { display: flex; flex-direction: column; align-items: center; gap: .1rem; }
+.car-qr-znesek { font-family: var(--wp--preset--font-family--caveat); font-weight: 700; font-size: 2.2rem; line-height: 1; color: #5A3519; }
+.car-qr-oznaka { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #6A5F3C; }
+.car-qr-shrani { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.2rem; border-radius: 999px; background: #E9C77E; color: #3B2410 !important; font-weight: 600; text-decoration: none; }
+.car-qr-shrani:hover { background: #F0D493; }
+.car-qr-namig { margin: 0; max-width: 18rem; font-size: .85rem; line-height: 1.45; color: #6A5F3C; }
+.brez-zneska .car-qr-shrani { pointer-events: none; opacity: .5; }
+
+@media (max-width: 700px) {
+	.car-donacija { grid-template-columns: minmax(0, 1fr); padding: 1.6rem 1.2rem 1.8rem; }
+	.car-donacija-qr { order: -1; }
+	.car-qr-papir canvas { width: min(240px, 62vw); height: min(240px, 62vw); }
+}

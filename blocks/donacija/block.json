@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "car-modrosti/donacija",
+	"title": "Donacija – koda UPN QR",
+	"category": "theme",
+	"icon": "heart",
+	"description": "Obiskovalec vnese znesek, koda UPN QR za mobilno banko se sproti posodobi. Podatki: Prilagodi › Donacije (UPN QR).",
+	"textdomain": "car-modrosti",
+	"supports": { "html": false, "align": [ "wide" ] },
+	"attributes": { "align": { "type": "string", "default": "wide" } },
+	"style": "file:./style.css",
+	"viewScript": "car-modrosti-donacija",
+	"render": "file:./render.php",
+	"version": "0.1.3"
+}

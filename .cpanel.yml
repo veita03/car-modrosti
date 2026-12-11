@@ -1,0 +1,8 @@
+---
+# Objava na Neoserv (cPanel › Git Version Control › Deploy HEAD Commit).
+# Tema se skopira v mapo tem WordPressa na car-modrosti.si.
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/carmodro/public_html/wp-content/themes/car-modrosti/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/rsync -a --delete --exclude '.git' --exclude '.cpanel.yml' --exclude '.github' ./ $DEPLOYPATH

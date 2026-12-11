@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "car-modrosti/zgodbe",
+	"title": "Zgodbe – knjiga in kažipot",
+	"category": "theme",
+	"icon": "book",
+	"description": "Knjiga zgodb s kažipotom kategorij. Vsebina se bere iz kategorije Zgodbe in njenih podkategorij.",
+	"textdomain": "car-modrosti",
+	"supports": {
+		"html": false,
+		"align": [
+			"full"
+		],
+		"multiple": false
+	},
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"style": "file:./style.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php",
+	"version": "0.7.0"
+}

@@ -1,0 +1,506 @@
+/* ==========================================================
+   Gozdna jasa – namizje
+   ========================================================== */
+.jasa {
+	--jasa-temno: #1E2618;
+	--jasa-rob: #3A4630;
+	--jasa-krem: #FBF1DA;
+	--jasa-zlato: #E9C878;
+	--jasa-zlato-svetlo: #F3D58C;
+	background: var(--jasa-temno);
+	color: var(--jasa-krem);
+	font-family: var(--wp--preset--font-family--lora);
+	margin-block: 0 !important;
+}
+
+.jasa-namizje {
+	max-width: 1920px;
+	margin-inline: auto;
+}
+
+.jasa-scena {
+	position: relative;
+	aspect-ratio: 1672 / 941;
+	overflow: hidden;
+}
+
+.jasa-slika {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	display: block;
+	object-fit: cover;
+}
+
+/* Točka: neviden klikabilen predel, ob prehodu zažari */
+.jasa .hs {
+	position: absolute;
+	transform: translate(-50%, -50%);
+	display: block;
+	min-width: 44px;
+	min-height: 44px;
+	border-radius: 40%;
+	cursor: pointer;
+	text-decoration: none;
+	outline: none;
+}
+.jasa .hs::before {
+	content: "";
+	position: absolute;
+	inset: -14%;
+	border-radius: 50%;
+	background: radial-gradient(closest-side, rgba(255, 238, 185, .6), rgba(255, 220, 140, .22) 60%, rgba(255, 220, 140, 0));
+	mix-blend-mode: screen;
+	opacity: 0;
+	transition: opacity .35s ease;
+	pointer-events: none;
+}
+.jasa .hs:hover::before,
+.jasa .hs.on::before,
+.jasa .hs:focus-visible::before { opacity: 1; }
+.jasa .hs:focus-visible { box-shadow: 0 0 0 3px var(--jasa-zlato-svetlo); }
+
+.hs-ime,
+.jasa .screen-reader-text {
+	position: absolute !important;
+	width: 1px; height: 1px;
+	padding: 0; margin: -1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Panel z izbrano točko */
+.jasa-panel {
+	display: flex;
+	gap: 48px;
+	align-items: center;
+	padding: 32px clamp(24px, 4vw, 48px) 24px;
+	border-top: 1px solid var(--jasa-rob);
+}
+.jasa-panel-besedilo {
+	flex: 1 1 0;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.jasa-izbrano { margin: 0; font-size: 15px; color: #D9C38E; }
+.jasa .jasa-panel-naslov {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--caveat);
+	font-weight: 600;
+	font-size: 52px;
+	line-height: 1;
+	color: var(--jasa-krem);
+}
+.jasa-panel-opis { margin: 0; font-size: 17px; line-height: 1.6; color: #E4D9C0; max-width: 640px; }
+
+.jasa .jasa-cta {
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	gap: .4em;
+	min-height: 44px;
+	padding: 15px 32px;
+	border-radius: 999px;
+	background: var(--jasa-zlato);
+	color: #2A2416;
+	font-size: 17px;
+	line-height: 1.2;
+	white-space: nowrap;
+	text-decoration: none;
+	transition: background .2s ease;
+}
+.jasa .jasa-cta:hover,
+.jasa .jasa-cta:focus-visible { background: var(--jasa-zlato-svetlo); color: #2A2416; }
+.jasa .jasa-cta:focus-visible { outline: 3px solid var(--jasa-krem); outline-offset: 3px; }
+
+/* Vrstica gumbov z vsemi cilji */
+.jasa-poti {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	padding: 0 clamp(24px, 4vw, 48px) 40px;
+}
+.jasa .chip {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 8px 18px;
+	box-sizing: border-box;
+	border-radius: 999px;
+	border: 1px solid #4A5740;
+	color: var(--jasa-krem);
+	font-size: 15px;
+	text-decoration: none;
+	transition: border-color .2s ease, background .2s ease;
+}
+.jasa .chip:hover { border-color: var(--jasa-zlato-svetlo); color: var(--jasa-krem); }
+.jasa .chip.on { background: var(--jasa-zlato); border-color: var(--jasa-zlato); color: #2A2416; }
+.jasa .chip:focus-visible { outline: 3px solid var(--jasa-zlato-svetlo); outline-offset: 2px; }
+
+/* ==========================================================
+   Kažipot – mobilno (primer 7)
+   ========================================================== */
+.kp {
+	display: none;
+	position: relative;
+	overflow: hidden;
+	min-height: 1110px;
+	box-sizing: border-box;
+	padding: 20px 0 150px;
+	/* Isto zlato ozadje kot na namizju (mobilna različica). */
+	background:
+		radial-gradient(ellipse at 50% 40%, rgba(255, 250, 230, .15), rgba(80, 60, 20, .18) 75%, rgba(60, 45, 15, .32)),
+		#F4E6BE url(../../assets/images/zgodbe-ozadje-mobilno.jpg) center bottom / cover no-repeat;
+}
+.kp-defs { position: absolute; width: 0; height: 0; }
+
+.kp-log {
+	position: absolute;
+	left: calc(50% - 17px);
+	top: 90px;
+	bottom: 60px;
+	width: 34px;
+	border-radius: 12px 12px 4px 4px;
+	background:
+		repeating-linear-gradient(90deg, rgba(0, 0, 0, .16) 0 2px, rgba(0, 0, 0, 0) 2px 6px, rgba(255, 220, 170, .07) 6px 7px, rgba(0, 0, 0, 0) 7px 11px),
+		linear-gradient(90deg, #2B1B0E 0%, #5A3B22 20%, #7C5532 45%, #664427 68%, #331F10 100%);
+	box-shadow: 8px 0 16px rgba(0, 0, 0, .4);
+}
+
+.kp-ground {
+	position: absolute;
+	left: 0; right: 0; bottom: 0;
+	height: 150px;
+	background: url(../../assets/images/kazipot-tla.webp) center bottom / cover no-repeat;
+	pointer-events: none;
+	display: none; /* zlato ozadje ima svoja tla */
+}
+
+.kp-top {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	width: 352px;
+	max-width: calc(100% - 24px);
+	height: 150px;
+	margin: 0 auto 18px;
+	padding: 6px 16px 10px;
+	box-sizing: border-box;
+	filter: drop-shadow(0 9px 8px rgba(0, 0, 0, .42));
+}
+.kp-pl { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.kp-tt {
+	position: relative;
+	font-family: var(--wp--preset--font-family--caveat);
+	font-weight: 700;
+	font-size: 58px;
+	line-height: .95;
+	color: #3B3A1E;
+	text-shadow: 0 1px 0 rgba(255, 232, 196, .65);
+}
+.kp-div { position: relative; width: 200px; height: 20px; margin: 2px 0 4px; color: #3A2312; }
+.kp-tag {
+	position: relative;
+	font-family: var(--wp--preset--font-family--lora);
+	font-style: italic;
+	font-size: 13.5px;
+	color: #3A2312;
+	text-align: center;
+}
+.kp-vine { position: absolute; width: 64px; height: 56px; top: -6px; }
+.kp-vine.vl { left: -8px; }
+.kp-vine.vr { right: -8px; transform: scaleX(-1); }
+
+/* Seznam tablic: stolpec širine 390 px, tablice v odstotkih, da se prilagodijo ožjim telefonom */
+.kp-list {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	width: 100%;
+	max-width: 390px;
+	margin: 0 auto;
+	padding: 0;
+	list-style: none;
+}
+.kp-list li { margin: 0; }
+
+.kp-a {
+	position: relative;
+	display: flex;
+	align-items: center;
+	height: 62px;
+	transform: rotate(var(--kp-r, 0deg));
+	text-decoration: none;
+	filter: drop-shadow(0 9px 8px rgba(0, 0, 0, .42));
+	transition: filter .3s ease, transform .3s ease;
+	outline: none;
+}
+.kp-t {
+	position: relative;
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 9px;
+	font-family: var(--wp--preset--font-family--caveat);
+	font-weight: 700;
+	font-size: 30px;
+	line-height: 1;
+	color: #3B3A1E;
+	text-shadow: 0 1px 0 rgba(255, 232, 196, .65), 0 -1px 0 rgba(60, 30, 10, .2);
+	white-space: nowrap;
+}
+.kp-a.r .kp-t { padding: 0 40px 3px 20px; }
+.kp-a.l .kp-t { padding: 0 20px 3px 40px; }
+.kp-h { width: 21px; height: 19px; flex: none; fill: none; stroke: #3B3A1E; stroke-width: 2.3; }
+.kp-c { width: 30px; height: 26px; flex: none; }
+
+.kp-a:hover,
+.kp-a:focus-visible {
+	filter: brightness(1.1) drop-shadow(0 0 14px rgba(255, 214, 130, .55)) drop-shadow(0 9px 8px rgba(0, 0, 0, .42));
+}
+.kp-a:focus-visible .kp-t { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ==========================================================
+   Preklop namizje / mobilno
+   ========================================================== */
+/* ==========================================================
+   Čarobni portal (namizje): predmeti okoli svetlega kroga
+   ========================================================== */
+.portal {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: max(560px, calc(100svh - var(--wp-admin--admin-bar--height, 0px)));
+	background: #F4E6BE url(../../assets/images/zgodbe-ozadje.jpg) center / cover no-repeat;
+}
+.portal::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: radial-gradient(circle at 50% 46%, rgba(255, 250, 230, .2) 0%, rgba(80, 60, 20, .25) 70%, rgba(60, 45, 15, .45) 100%);
+	pointer-events: none;
+}
+.portal-oder {
+	--fs: 2.05cqw;
+	position: relative;
+	container-type: inline-size;
+	width: min(100%, 1440px, calc((100svh - var(--wp-admin--admin-bar--height, 0px)) * 1.6));
+	min-width: 760px;
+	aspect-ratio: 1440 / 900;
+}
+.portal-krog {
+	position: absolute;
+	left: 32.64%;
+	top: 17.78%;
+	width: 34.72%;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	border: .21cqw solid rgba(201, 162, 77, .85);
+	box-shadow: 0 0 0 .7cqw rgba(255, 240, 200, .35), 0 0 4.2cqw rgba(255, 214, 130, .6), inset 0 0 4.2cqw rgba(255, 214, 130, .45);
+	background: radial-gradient(circle, rgba(255, 250, 232, .85), rgba(255, 246, 220, .55) 65%, rgba(255, 240, 200, .1));
+}
+.portal-napis {
+	position: absolute;
+	left: 38.54%;
+	top: 25.56%;
+	width: 22.92%;
+	height: auto;
+	pointer-events: none;
+}
+.portal-slogan {
+	position: absolute;
+	left: 39.5%;
+	right: 39.5%;
+	top: 53.2%;
+	margin: 0;
+	font-family: var(--wp--preset--font-family--cormorant);
+	font-style: italic;
+	font-weight: 500;
+	font-size: 2.15cqw;
+	line-height: 1.15;
+	text-align: center;
+	color: #33301A;
+	text-wrap: balance;
+}
+.portal-predmeti { position: static; }
+.portal .ob {
+	position: absolute;
+	left: var(--x);
+	top: var(--y);
+	width: var(--w);
+	z-index: 3;
+	display: block;
+	filter: drop-shadow(0 14px 12px rgba(60, 40, 10, .35));
+	transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), filter .35s;
+}
+.portal .ob {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-decoration: none;
+}
+.portal .ob img { display: block; width: 100%; height: auto; }
+.portal .kp-defs { position: absolute; width: 0; height: 0; }
+/* Lesena tablica s pravim napisom – enaka kot v meniju in na kažipotu. */
+.ob-tabla {
+	position: relative;
+	z-index: 1;
+	display: inline-flex;
+	margin-top: -.55em;
+	font-size: var(--fs);
+	filter: drop-shadow(0 .25em .2em rgba(40, 24, 8, .35));
+	transform: rotate(var(--r, -1.5deg));
+}
+.ob:nth-child(even) .ob-tabla { --r: 1.8deg; }
+.ob-tabla .kp-pl { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ob-t {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: .28em;
+	padding: .42em 1em .56em;
+	font-family: var(--wp--preset--font-family--caveat);
+	font-weight: 700;
+	line-height: 1;
+	white-space: nowrap;
+	color: var(--car-crnilo, #3B3A1E);
+	text-shadow: 0 1px 0 rgba(255, 236, 200, .6);
+}
+.ob-t .kp-h { width: .72em; height: .66em; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; }
+.ob-t .kp-c { width: 1.05em; height: .9em; flex: none; margin-right: .15em; }
+.ob--tabla .ob-tabla { margin-top: 0; font-size: calc(var(--fs) * 1.12); }
+.portal .ob:hover,
+.portal .ob:focus-visible {
+	z-index: 6;
+	transform: translateY(-8px) scale(1.05);
+	filter: drop-shadow(0 0 18px rgba(255, 220, 140, .95)) drop-shadow(0 0 40px rgba(255, 200, 100, .6)) drop-shadow(0 18px 16px rgba(60, 40, 10, .35));
+}
+.portal .ob:focus { outline: none; }
+.portal .ob:focus-visible img { outline: 3px solid #5F6B2E; outline-offset: 4px; border-radius: 8px; }
+.portal-gumbi {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 91.1%;
+	display: flex;
+	justify-content: center;
+	gap: 14px;
+}
+.portal-pill {
+	position: relative;
+	isolation: isolate;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 52px;
+	padding: 0 28px 3px;
+	color: #3B2410;
+	font: 700 25px/1 var(--wp--preset--font-family--caveat);
+	text-shadow: 0 1px 0 rgba(255, 232, 196, .6);
+	text-decoration: none;
+	white-space: nowrap;
+	filter: drop-shadow(0 7px 6px rgba(50, 30, 10, .4));
+	transition: filter .2s ease, transform .2s ease;
+}
+.portal-pill::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: url(../../assets/images/deske/deska-2.webp) center / 100% 100% no-repeat;
+}
+.portal-pill + .portal-pill::before { background-image: url(../../assets/images/deske/deska-5.webp); transform: scaleX(-1); }
+.portal-pill:nth-child(odd) { transform: rotate(-1.5deg); }
+.portal-pill:nth-child(even) { transform: rotate(1.2deg); }
+.portal-pill:hover,
+.portal-pill:focus-visible {
+	color: #3B2410;
+	filter: brightness(1.08) drop-shadow(0 0 12px rgba(255, 214, 130, .7)) drop-shadow(0 7px 6px rgba(50, 30, 10, .4));
+}
+.portal-pill:focus-visible { outline: 3px solid #5F6B2E; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+	.portal .ob { transition: none; }
+	.portal .ob:hover, .portal .ob:focus-visible { transform: none; }
+}
+
+@media (max-width: 760px) {
+	.jasa-namizje { display: none; }
+	.kp { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.jasa .hs::before,
+	.kp-a { transition: none; }
+}
+
+/* Gumb »Meni« in kažipot kot predal (samo telefon) */
+.portal-meni, .kp-zapri, .kp-zavesa { display: none; }
+
+@media (max-width: 760px) {
+	/* Mirno ozadje brez lučke (izrez iz namiznega), da predmeti bolj izstopajo. */
+	.portal { min-height: calc(100svh - var(--wp-admin--admin-bar--height, 0px)); align-items: flex-start; background-image: url(../../assets/images/portal-ozadje-mobilno.jpg); background-position: center bottom; }
+	.portal::before { background: linear-gradient(180deg, rgba(255, 246, 222, .28), rgba(255, 246, 222, .12) 55%, rgba(80, 60, 20, .12)); }
+	.portal-oder { --fs: 4.6cqw; min-width: 0; width: 100%; max-width: 480px; aspect-ratio: 390 / 820; }
+	.portal .ob { left: var(--mx); top: var(--my); width: var(--mw); filter: drop-shadow(0 8px 7px rgba(60, 40, 10, .35)); }
+	.portal .ob:hover, .portal .ob:focus-visible { transform: translateY(-4px) scale(1.04); }
+	.portal-krog {
+		left: 17.95%; top: 33.54%; width: 64.1%;
+		border-width: 2px;
+		box-shadow: 0 0 0 6px rgba(255, 240, 200, .35), 0 0 34px rgba(255, 214, 130, .6), inset 0 0 34px rgba(255, 214, 130, .45);
+	}
+	.portal-napis { left: 28.85%; top: 37.8%; width: 42.3%; }
+	.portal-slogan { left: 24%; right: 24%; top: 53.2%; font-size: clamp(14px, 4.1cqw, 19px); }
+	.portal-gumbi { top: 92.4%; gap: 10px; }
+	.portal-pill { min-height: 46px; padding: 0 22px 3px; font-size: 22px; }
+
+	.portal-meni {
+		position: absolute; top: 16px; right: 16px; z-index: 8;
+		display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
+		border: 1.5px solid #D9B26A; border-radius: 999px; background: rgba(40, 30, 12, .55); color: #F1DFB8;
+		font-family: var(--wp--preset--font-family--cinzel), serif; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; text-decoration: none;
+		box-shadow: 0 6px 14px rgba(0, 0, 0, .25); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+	}
+	.portal-meni:hover, .portal-meni:focus-visible { background: rgba(40, 30, 12, .72); color: #FBEFD5; }
+
+	/* Kažipot postane predal z desne (kot »Kazalo« na Zgodbah). */
+	.jasa--portal .kp {
+		display: block;
+		position: fixed; top: var(--wp-admin--admin-bar--height, 0px); right: 0; bottom: 0; z-index: 1000;
+		width: min(390px, 100vw); min-height: 0; box-sizing: border-box; padding: 74px 0 40px;
+		overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
+		box-shadow: -24px 0 40px rgba(0, 0, 0, .55);
+		transform: translateX(102%); visibility: hidden;
+		transition: transform .55s cubic-bezier(.6, .05, .3, 1), visibility 0s linear .55s;
+	}
+	.jasa--portal .kp .kp-log { top: 70px; bottom: -40px; }
+	.jasa--portal .kp .kp-list { opacity: 0; transform: translateX(40px); transition: opacity .4s ease .3s, transform .5s cubic-bezier(.3, 1.4, .5, 1) .3s; }
+	.jasa--portal.kopen { position: relative; z-index: 1001; }
+	.jasa--portal.kopen .kp,
+	.jasa--portal .kp:target { transform: none; visibility: visible; transition: transform .55s cubic-bezier(.6, .05, .3, 1), visibility 0s; }
+	.jasa--portal.kopen .kp .kp-list,
+	.jasa--portal .kp:target .kp-list { opacity: 1; transform: none; }
+	.kp-zapri {
+		display: flex; align-items: center; justify-content: center; position: absolute; top: 14px; right: 14px; z-index: 5;
+		width: 48px; height: 48px; border-radius: 50%; border: 2px solid #7A5528;
+		background: radial-gradient(circle at 40% 35%, #F0CE92, #DBAE6E 70%, #BB8A4C); box-shadow: 0 6px 12px rgba(0, 0, 0, .45);
+	}
+	.kp-zavesa { position: fixed; inset: 0; z-index: 999; background: rgba(20, 14, 6, .45); }
+	.jasa--portal.kopen .kp-zavesa { display: block; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+	.jasa--portal .kp, .jasa--portal .kp .kp-list { transition: none !important; }
+}

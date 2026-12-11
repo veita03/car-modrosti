@@ -1,0 +1,300 @@
+/* Trgovinica – stran trgovine v slogu »Tržnica na jasi« (samo na straneh WooCommerce). */
+
+.car-trgovina { margin: 0; padding: 0; }
+.trg {
+	--trg-ink: #3B2410;
+	--trg-mah: #6C7A3C;
+	--trg-krem: #F4E6C4;
+	--trg-caveat: var(--wp--preset--font-family--caveat, Caveat, cursive);
+	--trg-lora: var(--wp--preset--font-family--lora, Lora, Georgia, serif);
+	color: var(--trg-ink);
+	font-family: var(--trg-lora);
+	background: #F6EBD2;
+}
+
+/* Izžgan napis na deski: svetel odsev + temen vžgan sloj */
+.trg-vzgano { position: relative; display: inline-grid; }
+.trg-vzgano > span { grid-area: 1 / 1; }
+.trg-vzgano-sij { color: rgba(255, 232, 196, .5); transform: translateY(1.5px); }
+.trg-vzgano-t { color: #4A2408; mix-blend-mode: multiply; opacity: .93; text-shadow: 0 0 1.5px rgba(70, 30, 5, .55); }
+
+/* ---------- Oder: obešena tabla, geslo (vrvi segajo izza glave) ---------- */
+.trg-oder {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 0 24px 56px;
+	overflow: hidden;
+	text-align: center;
+	background: #E9D6A6 url(../images/zgodbe-ozadje.jpg) center 42% / cover no-repeat;
+}
+.trg-tabla {
+	position: relative;
+	isolation: isolate;
+	width: min(520px, 88vw);
+	aspect-ratio: 820 / 276;
+	margin-top: 74px;
+	transform: rotate(-1deg);
+	transform-origin: 50% -60px;
+	filter: drop-shadow(0 18px 16px rgba(40, 25, 8, .45));
+}
+.trg-tabla-les { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.trg-vrv {
+	position: absolute;
+	z-index: -1;
+	top: -84px;
+	width: 4px;
+	height: 98px;
+	border-radius: 2px;
+	background: repeating-linear-gradient(160deg, #D8B77E 0 3px, #8A6A3E 3px 5px);
+	box-shadow: 1px 1px 2px rgba(0, 0, 0, .25);
+}
+.trg-vrv::after {
+	content: "";
+	position: absolute;
+	left: -4px;
+	bottom: 6px;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 40% 35%, #E2C48E, #8A6A3E 75%);
+}
+.trg-vrv--l { left: 19%; }
+.trg-vrv--d { right: 19%; }
+.trg-tabla-napis {
+	position: absolute;
+	inset: 8% 8% 10%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0;
+	font-family: var(--trg-caveat);
+	font-weight: 700;
+	font-size: clamp(52px, 15vw, 92px);
+	line-height: 1;
+	white-space: nowrap;
+	letter-spacing: 0;
+}
+.trg-geslo {
+	max-width: 560px;
+	margin: 22px 0 0;
+	padding: 12px 26px;
+	border-radius: 999px;
+	background: rgba(255, 248, 230, .86);
+	box-shadow: 0 6px 18px rgba(90, 60, 20, .15);
+	font-size: 18px;
+	font-style: italic;
+	line-height: 1.5;
+}
+
+/* ---------- Vsebina ---------- */
+.trg-vsebina { max-width: 1200px; margin: 0 auto; padding: 40px 32px 88px; box-sizing: border-box; }
+.trg-obvestila:empty { display: none; }
+.trg-obvestila .woocommerce-message,
+.trg-obvestila .woocommerce-info,
+.trg-obvestila .woocommerce-error { margin: 0 0 24px; }
+
+.trg-orodja { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+
+/* Kategorije na deskah: aktivna je temna, ožgana deska (širina se ne spremeni) */
+.trg-kategorije ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.trg-kategorije li { margin: 0; }
+.trg-kat {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 96px;
+	height: 52px;
+	padding: 0 26px 2px;
+	box-sizing: border-box;
+	font-family: var(--trg-caveat);
+	font-weight: 700;
+	font-size: 25px;
+	line-height: 1;
+	white-space: nowrap;
+	color: var(--trg-ink);
+	text-decoration: none;
+	text-shadow: 0 1px 0 rgba(255, 232, 196, .6);
+	filter: drop-shadow(0 6px 6px rgba(40, 25, 8, .32));
+	transition: filter .2s ease;
+}
+.trg-kat::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: url(../images/deske/deska-2.webp) center / 100% 100% no-repeat;
+	transition: filter .2s ease;
+}
+.trg-kategorije li:nth-child(6n+2) .trg-kat::before { background-image: url(../images/deske/deska-3.webp); }
+.trg-kategorije li:nth-child(6n+3) .trg-kat::before { background-image: url(../images/deske/deska-5.webp); }
+.trg-kategorije li:nth-child(6n+4) .trg-kat::before { background-image: url(../images/deske/deska-4.webp); }
+.trg-kategorije li:nth-child(6n+5) .trg-kat::before { background-image: url(../images/deske/deska-6.webp); }
+.trg-kategorije li:nth-child(6n+6) .trg-kat::before { background-image: url(../images/deske/deska-1.webp); }
+.trg-kat:hover,
+.trg-kat:focus-visible { color: var(--trg-ink); filter: drop-shadow(0 0 10px rgba(255, 200, 110, .8)) drop-shadow(0 6px 6px rgba(40, 25, 8, .32)); }
+.trg-kat:focus-visible { outline: 3px solid #5F6B2E; outline-offset: 3px; border-radius: 8px; }
+.trg-kat.je-aktivna { color: #FBEFD5; text-shadow: 0 1px 2px rgba(0, 0, 0, .7); }
+.trg-kat.je-aktivna::before { filter: brightness(.5) sepia(.35) saturate(1.3); }
+
+/* Razvrščanje */
+.trg-razvrsti .woocommerce-ordering { margin: 0; }
+.trg-razvrsti select.orderby {
+	min-height: 46px;
+	padding: 0 40px 0 18px;
+	border: 1.5px solid #C99E66;
+	border-radius: 999px;
+	background: #FFF8EA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%233B2410' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") right 16px center / 12px no-repeat;
+	-webkit-appearance: none;
+	appearance: none;
+	font: 15px var(--trg-lora);
+	color: var(--trg-ink);
+	cursor: pointer;
+}
+.trg-razvrsti select.orderby:focus-visible { outline: 3px solid #5F6B2E; outline-offset: 2px; }
+
+/* ---------- Mreža izdelkov ---------- */
+.trg-mreza {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 56px 28px;
+	margin: 48px 0 0;
+	padding: 0;
+	list-style: none;
+}
+.trg-izdelek { display: flex; flex-direction: column; align-items: center; margin: 0; text-align: center; }
+.trg-slika {
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	width: 100%;
+	height: 250px;
+	padding: 18px 0 6px;
+	box-sizing: border-box;
+	border-radius: 50% 50% 18px 18px / 40% 40% 18px 18px;
+	background: radial-gradient(ellipse at 50% 58%, #FFF1C8 0%, #F4DDA4 45%, rgba(244, 221, 164, 0) 72%);
+}
+.trg-slika-img {
+	display: block;
+	width: auto !important;
+	max-width: 82%;
+	height: auto !important;
+	max-height: 100%;
+	object-fit: contain;
+	border-radius: 10px;
+	filter: drop-shadow(0 14px 12px rgba(60, 40, 10, .3));
+	transition: transform .35s ease;
+}
+.trg-izdelek:hover .trg-slika-img { transform: translateY(-4px); }
+
+.trg-ime { width: 100%; margin: -6px 0 0; display: flex; justify-content: center; }
+.trg-ime-deska {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: min(100%, 250px);
+	aspect-ratio: 640 / 166;
+	padding: 2px 13% 4px;
+	box-sizing: border-box;
+	font-family: var(--trg-caveat);
+	font-weight: 700;
+	font-size: 25px;
+	line-height: .95;
+	text-decoration: none;
+	text-wrap: balance;
+	filter: drop-shadow(0 8px 8px rgba(40, 25, 8, .35));
+}
+.trg-ime-deska::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url(../images/deske/deska-1.webp) center / 100% 100% no-repeat; }
+.trg-ime-deska.trg-d2::before { background-image: url(../images/deske/deska-2.webp); }
+.trg-ime-deska.trg-d3::before { background-image: url(../images/deske/deska-3.webp); }
+.trg-ime-deska.trg-d4::before { background-image: url(../images/deske/deska-4.webp); }
+.trg-ime-deska.trg-d5::before { background-image: url(../images/deske/deska-5.webp); }
+.trg-ime-deska.trg-d6::before { background-image: url(../images/deske/deska-6.webp); }
+.trg-ime-deska:focus-visible { outline: 3px solid #5F6B2E; outline-offset: 3px; border-radius: 8px; }
+
+.trg-cena { margin: 14px 0 0; font-family: var(--trg-lora); font-weight: 700; font-size: 18px; letter-spacing: .02em; color: #3B2410; }
+.trg-cena del { opacity: .6; font-weight: 400; margin-right: 6px; }
+.trg-cena ins { text-decoration: none; }
+
+.trg-kupi { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 12px; }
+.trg .trg-gumb,
+.trg .trg-kupi .button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	margin: 0;
+	padding: 0 24px;
+	border: 1.5px solid #8A5A2E;
+	border-radius: 999px;
+	background: #FFF6E2;
+	color: var(--trg-ink);
+	font: 600 15px var(--trg-lora);
+	letter-spacing: .02em;
+	text-decoration: none;
+	box-shadow: 0 4px 10px rgba(90, 53, 25, .15);
+	transition: background .2s ease, color .2s ease;
+}
+.trg .trg-gumb:hover,
+.trg .trg-gumb:focus-visible { background: var(--trg-ink); color: #FFF6E2; }
+.trg .trg-gumb:focus-visible { outline: 3px solid #5F6B2E; outline-offset: 2px; }
+.trg .trg-gumb.loading { opacity: .6; }
+.trg .trg-gumb.added::after { content: " ✓"; }
+.trg .added_to_cart { font-size: 14px; color: #5F6B2E; text-decoration: underline; }
+
+/* Strani */
+.trg-strani { margin-top: 64px; }
+.trg-strani ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.trg-strani .page-numbers {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 46px;
+	height: 46px;
+	padding: 0 6px;
+	box-sizing: border-box;
+	border-radius: 999px;
+	border: 1.5px solid #C99E66;
+	color: var(--trg-ink);
+	font: 700 16px var(--trg-lora);
+	text-decoration: none;
+}
+.trg-strani .page-numbers.current { background: var(--trg-ink); border-color: var(--trg-ink); color: #FFF6E2; }
+.trg-strani a.page-numbers:hover { background: #FFF6E2; }
+
+.trg-prazno { margin: 48px 0 0; text-align: center; font: italic 20px var(--trg-lora); }
+
+/* ---------- Tablica ---------- */
+@media (max-width: 1100px) {
+	.trg-mreza { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- Telefon: 2 stolpca ---------- */
+@media (max-width: 760px) {
+	.trg-oder { padding: 0 16px 36px; background-image: url(../images/zgodbe-ozadje-mobilno.jpg); background-position: center 30%; }
+	.trg-tabla { margin-top: 52px; transform-origin: 50% -40px; }
+	.trg-vrv { top: -58px; height: 70px; }
+	.trg-geslo { margin-top: 16px; padding: 10px 18px; font-size: 16px; border-radius: 18px; }
+
+	.trg-vsebina { padding: 28px 16px 64px; }
+	.trg-orodja { flex-direction: column; align-items: stretch; gap: 16px; }
+	.trg-kategorije ul { flex-wrap: nowrap; overflow-x: auto; padding: 4px 2px 12px; margin: 0 -16px; padding-left: 16px; padding-right: 16px; scrollbar-width: none; }
+	.trg-kategorije ul::-webkit-scrollbar { display: none; }
+	.trg-kategorije li { flex: none; }
+	.trg-razvrsti select.orderby { width: 100%; }
+
+	.trg-mreza { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 14px; margin-top: 30px; }
+	.trg-slika { height: 170px; padding-top: 10px; }
+	.trg-ime-deska { font-size: 20px; padding: 2px 12% 3px; }
+	.trg-cena { margin-top: 10px; font-size: 16px; }
+	.trg .trg-gumb, .trg .trg-kupi .button { padding: 0 16px; font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.trg-slika-img, .trg-kat, .trg-kat::before { transition: none; }
+}

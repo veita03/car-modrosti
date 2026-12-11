@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "car-modrosti/jasa",
+	"version": "0.7.8",
+	"title": "Gozdna jasa",
+	"category": "theme",
+	"icon": "admin-site-alt3",
+	"description": "Klikabilna gozdna jasa (namizje) in kažipot z lesenimi tablicami (mobilno).",
+	"textdomain": "car-modrosti",
+	"supports": {
+		"html": false,
+		"align": [
+			"full"
+		],
+		"multiple": false
+	},
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		},
+		"slog": {
+			"type": "string",
+			"default": "portal",
+			"enum": [
+				"portal",
+				"jasa"
+			]
+		}
+	},
+	"style": "file:./style.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}
