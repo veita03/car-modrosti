@@ -245,6 +245,8 @@
 }
 .car-glava .wp-block-navigation__responsive-container-open svg,
 .car-glava .wp-block-navigation__responsive-container-close svg { width: 26px; height: 26px; }
+.car-glava .wp-block-navigation__responsive-container-close { display: flex; }
+.car-glava .wp-block-navigation__responsive-container-close svg { width: 24px; height: 24px; margin: 0; }
 .car-glava .wp-block-navigation__responsive-container-close { position: fixed; top: calc(var(--wp-admin--admin-bar--height, 0px) + 14px); right: 14px; z-index: 5; }
 
 /* Odprt celozaslonski meni: kažipot – drog na sredini, tablice s puščicami levo/desno */
