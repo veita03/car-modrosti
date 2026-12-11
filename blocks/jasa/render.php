@@ -38,7 +38,7 @@ $portal = array(
 	'trgovinica'  => array( 'img' => 'predmet-trgovinica', 'iw' => 359, 'ih' => 315, 'x' => 801, 'y' => 60, 'w' => 115, 'mx' => 258, 'my' => 92, 'mw' => 82 ),
 	'ustvarjanje' => array( 'img' => 'predmet-ustvarjanje', 'iw' => 367, 'ih' => 405, 'x' => 993, 'y' => 196, 'w' => 120, 'mx' => 276, 'my' => 196, 'mw' => 82 ),
 	'ideje'       => array( 'img' => 'predmet-ideje', 'iw' => 374, 'ih' => 404, 'x' => 993, 'y' => 432, 'w' => 116, 'mx' => 292, 'my' => 470, 'mw' => 78 ),
-	'dogodki'     => array( 'img' => 'dogodki', 'iw' => 448, 'ih' => 388, 'x' => 778, 'y' => 618, 'w' => 160, 'mx' => 232, 'my' => 610, 'mw' => 112, 'brez_table' => true ),
+	'dogodki'     => array( 'img' => 'dogodki', 'iw' => 448, 'ih' => 388, 'x' => 778, 'y' => 618, 'w' => 160, 'mx' => 168, 'my' => 548, 'mw' => 112, 'brez_table' => true ),
 	'misli'       => array( 'x' => 507, 'y' => 668, 'w' => 150, 'mx' => 30, 'my' => 650, 'mw' => 130 ),
 	'povejte'     => array( 'x' => 262, 'y' => 512, 'w' => 250, 'mx' => 8, 'my' => 560, 'mw' => 170 ),
 	'vtisi'       => array( 'img' => 'predmet-vtisi', 'iw' => 524, 'ih' => 177, 'x' => 297, 'y' => 239, 'w' => 180, 'mx' => 10, 'my' => 214, 'mw' => 122 ),
