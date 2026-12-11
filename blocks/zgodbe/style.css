@@ -289,7 +289,14 @@
 }
 
 @media (max-width: 760px) {
-	.zg-bg { background-image: url(../../assets/images/zgodbe-ozadje-mobilno.jpg); background-position: center top; }
+	/* Mirno, zamegljeno ozadje (kot na namizju), da knjiga izstopa */
+	.zg-bg {
+		background-image: url(../../assets/images/zgodbe-ozadje.jpg);
+		background-position: 64% 40%;
+		filter: blur(7px) saturate(.85) brightness(1.04);
+		transform: scale(1.08);
+	}
+	.zg { overflow: hidden; }
 	.zg-dve { display: none; }
 	.zg-ena { display: flex; }
 	.zg-oder { padding: 26px 12px 36px; }
