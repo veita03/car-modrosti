@@ -1,0 +1,43 @@
+# Ob vsakem pošiljanju na vejo main: Neoserv (cPanel) potegne zadnjo različico
+# iz GitHuba in jo objavi po navodilih v .cpanel.yml.
+#
+# Skrivnosti repozitorija (Settings › Secrets and variables › Actions):
+#   CPANEL_TOKEN  žeton iz cPanel › Manage API Tokens
+# Spremenljivke (zavihek Variables):
+#   CPANEL_HOST   npr. sh18.neoserv.si
+#   CPANEL_USER   uporabniško ime cPanela
+#   CPANEL_REPO   pot repozitorija na strežniku, npr. /home/<uporabnik>/repositories/car-modrosti
+name: Objava na Neoserv
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: objava
+  cancel-in-progress: false
+
+jobs:
+  objava:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Posodobi repozitorij na strežniku
+        env:
+          HOST: ${{ vars.CPANEL_HOST }}
+          USER: ${{ vars.CPANEL_USER }}
+          REPO: ${{ vars.CPANEL_REPO }}
+          TOKEN: ${{ secrets.CPANEL_TOKEN }}
+        run: |
+          set -euo pipefail
+          api() {
+            curl -sS --fail-with-body -H "Authorization: cpanel ${USER}:${TOKEN}" \
+              "https://${HOST}:2083/execute/$1" "${@:2}"
+          }
+          echo "Posodabljam ${REPO} na veji main …"
+          r=$(api VersionControl/update --data-urlencode "repository_root=${REPO}" --data-urlencode "branch=main")
+          echo "$r" | jq -e '.status == 1' > /dev/null || { echo "$r"; exit 1; }
+          echo "Objavljam (.cpanel.yml) …"
+          r=$(api VersionControlDeployment/create --data-urlencode "repository_root=${REPO}")
+          echo "$r" | jq -e '.status == 1' > /dev/null || { echo "$r"; exit 1; }
+          echo "Objava sprožena."
