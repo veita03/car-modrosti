@@ -45,7 +45,87 @@
 				if ( 'ArrowLeft' === e.key ) { nastavi( k, k.stanje - 1 ); e.preventDefault(); }
 			} );
 			nastavi( k, 0, true );
+			vlecenje( k );
 		} );
+
+		/* --- listanje z vlečenjem (miška, prst) --- */
+		function vlecenje( k ) {
+			var okvir = k.querySelector( '.zg-okvir' );
+			var dve = 'dve' === k.dataset.nacin;
+			var kot = dve ? 180 : 110;
+			var z = null; // trenutno vlečenje
+			var poVlecenju = false;
+
+			function cilj( smer ) {
+				var s = k.stanje;
+				if ( smer > 0 && s < k.N ) { return k.listi[ s ]; }
+				if ( smer < 0 && s > 0 ) { return k.listi[ s - 1 ]; }
+				return null;
+			}
+			function ploskve( el ) { return dve ? el.querySelectorAll( '.fc,.bc' ) : [ el ]; }
+			function narisi( p ) {
+				var a = z.smer > 0 ? -kot * p : -kot * ( 1 - p );
+				z.el.style.transform = 'rotateY(' + a + 'deg)';
+				if ( ! dve ) { z.el.style.opacity = String( z.smer > 0 ? 1 - p * 0.9 : 0.1 + p * 0.9 ); }
+			}
+			function pocisti( el ) {
+				el.style.transform = '';
+				el.style.opacity = '';
+				setTimeout( function () {
+					Array.prototype.forEach.call( ploskve( el ), function ( f ) { f.style.visibility = ''; } );
+				}, 1150 );
+			}
+
+			okvir.addEventListener( 'pointerdown', function ( e ) {
+				if ( ( 'mouse' === e.pointerType && 0 !== e.button ) || e.target.closest( 'input,textarea,select' ) ) { return; }
+				z = { id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(), aktivno: false, el: null, smer: 0, p: 0 };
+			} );
+
+			okvir.addEventListener( 'pointermove', function ( e ) {
+				if ( ! z || e.pointerId !== z.id ) { return; }
+				var dx = e.clientX - z.x, dy = e.clientY - z.y;
+				if ( ! z.aktivno ) {
+					if ( Math.abs( dx ) < 10 || Math.abs( dx ) < Math.abs( dy ) * 1.2 ) {
+						if ( Math.abs( dy ) > 14 ) { z = null; } // navpično drsenje strani
+						return;
+					}
+					z.smer = dx < 0 ? 1 : -1;
+					z.el = cilj( z.smer );
+					if ( ! z.el ) { z = null; return; }
+					z.aktivno = true;
+					z.sirina = okvir.getBoundingClientRect().width / ( dve ? 2 : 1 );
+					okvir.classList.add( 'vlecem' );
+					try { okvir.setPointerCapture( e.pointerId ); } catch ( err ) {}
+					z.el.style.zIndex = String( k.listi.length * 3 );
+					Array.prototype.forEach.call( ploskve( z.el ), function ( f ) { f.style.visibility = 'visible'; } );
+					if ( ! dve ) { z.el.style.visibility = 'visible'; }
+				}
+				e.preventDefault();
+				z.p = Math.max( 0, Math.min( 1, ( z.smer > 0 ? -dx : dx ) / z.sirina ) );
+				narisi( z.p );
+			} );
+
+			function konec( e ) {
+				if ( ! z || e.pointerId !== z.id ) { return; }
+				var d = z;
+				z = null;
+				if ( ! d.aktivno ) { return; }
+				poVlecenju = true;
+				setTimeout( function () { poVlecenju = false; }, 0 );
+				var hitrost = Math.abs( e.clientX - d.x ) / Math.max( 1, Date.now() - d.t );
+				var obrni = 'pointercancel' !== e.type && ( d.p > 0.35 || ( d.p > 0.06 && hitrost > 0.45 ) );
+				okvir.classList.remove( 'vlecem' );
+				if ( ! dve ) { d.el.style.visibility = ''; }
+				pocisti( d.el );
+				nastavi( k, obrni ? k.stanje + d.smer : k.stanje );
+			}
+			okvir.addEventListener( 'pointerup', konec );
+			okvir.addEventListener( 'pointercancel', konec );
+			okvir.addEventListener( 'click', function ( e ) {
+				if ( poVlecenju ) { e.preventDefault(); e.stopPropagation(); }
+			}, true );
+			okvir.addEventListener( 'dragstart', function ( e ) { e.preventDefault(); } );
+		}
 
 		function vidnePloskve( k ) {
 			var s = k.stanje, l = k.listi;
@@ -113,23 +193,16 @@
 			} );
 		}
 
-		var odpiranje;
 		function pokaziKnjigo( id, zgodovina ) {
 			var nov = kompleti.find( function ( k ) { return k.dataset.knjiga === id; } );
 			if ( ! nov ) { return false; }
-			clearTimeout( odpiranje );
 			if ( nov !== aktiven ) {
 				kompleti.forEach( function ( k ) { k.hidden = k !== nov; } );
 				aktiven = nov;
 				nov.querySelectorAll( '.zg-knjiga' ).forEach( prilagodi );
 			}
 			var k = vidna();
-			nastavi( k, 0, true );
-			if ( gibanje ) {
-				odpiranje = setTimeout( function () { nastavi( k, 1 ); }, 380 );
-			} else {
-				nastavi( k, 1 );
-			}
+			nastavi( k, 0 ); // knjiga kategorije se pokaže zaprta, na platnici
 			osvetli();
 			if ( zgodovina ) {
 				var hash = 'vse' === id ? location.pathname + location.search : '#' + id;

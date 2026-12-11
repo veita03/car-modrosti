@@ -17,16 +17,6 @@ $nadrejena  = $podatki['nadrejena'];
 $naslov     = $nadrejena ? $nadrejena->name : __( 'Zgodbe', 'car-modrosti' );
 $ime_strani = get_bloginfo( 'name' ) ?: 'Čar modrosti';
 
-// Usnjene platnice knjig kategorij (po vrstnem redu kategorij).
-$usnja = array(
-	array( '#5B5A8C', '#3E3D6B', '#262547' ), // vijolično modra
-	array( '#8E3B3B', '#6B2626', '#461616' ), // bordo
-	array( '#5E7A44', '#44602F', '#2C421D' ), // gozdno zelena
-	array( '#3D5277', '#283B5C', '#18253D' ), // polnočno modra
-	array( '#93673D', '#6E4A28', '#4A2F18' ), // rjavo usnje
-	array( '#7A6A3A', '#5B4E28', '#3B321A' ), // olivno
-);
-
 $zrno = '<svg class="grain" aria-hidden="true" focusable="false"><rect width="100%" height="100%" filter="url(#zgrain)"/></svg>';
 
 /**
@@ -52,7 +42,7 @@ $kot = '<svg class="cn %s" viewBox="0 0 60 60" aria-hidden="true" focusable="fal
 $koti = sprintf( $kot, 'tl' ) . sprintf( $kot, 'tr' ) . sprintf( $kot, 'bl' ) . sprintf( $kot, 'br' );
 
 /**
- * Sprednja platnica: glavna knjiga ima ilustracijo, knjige kategorij usnje z vtisnjenim naslovom.
+ * Sprednja platnica: vse knjige imajo isto ilustracijo; glavna z naslovom v sliki, kategorije z naslovom kategorije.
  */
 $platnica = static function ( array $knjiga, string $razred = '' ) use ( $koti, $ime_strani ): string {
 	$gumb = '<button type="button" class="obtn" data-stanje="1">' . esc_html__( 'Odpri knjigo', 'car-modrosti' ) . '</button>';
@@ -62,12 +52,12 @@ $platnica = static function ( array $knjiga, string $razred = '' ) use ( $koti, 
 	}
 	/* translators: %s: ime kategorije */
 	$opis = sprintf( __( 'Platnica knjige %s', 'car-modrosti' ), $knjiga['naslov'] );
-	return '<div class="cv usnje ' . esc_attr( $razred ) . '" role="img" aria-label="' . esc_attr( $opis ) . '"><div class="frame"></div>' . $koti
-		. '<div class="cvin"><p class="cvs">' . esc_html( $ime_strani ) . '</p>'
-		. '<div class="emb">' . car_zgodbe_vinjeta( $knjiga['kat'], 0, 84 ) . '</div>'
-		. '<p class="cvt">' . esc_html( $knjiga['naslov'] ) . '</p>'
-		. '<svg class="orn" viewBox="0 0 200 20" aria-hidden="true" focusable="false"><path d="M2 10h70M128 10h70" stroke="currentColor" stroke-width="1"/><path d="M100 3c-7 0-10 7-16 7 6 0 9 7 16 7s10-7 16-7c-6 0-9-7-16-7Z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>'
-		. '</div>' . $gumb . '</div>';
+	$crta = '<svg class="kat-crta" viewBox="0 0 220 30" aria-hidden="true" focusable="false"><path d="M6 17c22-4 48-4 76 0M138 17c28-4 54-4 76 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M110 26c-9-6-14-10-14-15a6 6 0 0 1 14-3 6 6 0 0 1 14 3c0 5-5 9-14 15Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+	return '<div class="cv front kat ' . esc_attr( $razred ) . '" role="img" aria-label="' . esc_attr( $opis ) . '">'
+		. '<div class="cvg" aria-hidden="true"></div>'
+		. '<div class="kat-napis" aria-hidden="true"><p class="kat-ime">' . esc_html( $knjiga['naslov'] ) . '</p>' . $crta
+		. '<p class="kat-pod">' . esc_html( $ime_strani ) . '</p></div>'
+		. $gumb . '</div>';
 };
 
 $zadnja = '<div class="cv back" role="img" aria-label="' . esc_attr__( 'Zadnja platnica', 'car-modrosti' ) . '"><div class="frame"></div>' . $koti
@@ -116,10 +106,6 @@ $wrapper = get_block_wrapper_attributes( array( 'class' => 'zg' ) );
 			$strani    = $knjiga['strani'];
 			$st_strani = count( $strani );
 			$slog      = '';
-			if ( ! empty( $knjiga['kat'] ) ) {
-				$u    = $usnja[ (int) $knjiga['barva'] % count( $usnja ) ];
-				$slog = sprintf( ' style="--cover: radial-gradient(ellipse at 45%% 35%%, %1$s 0%%, %2$s 60%%, %3$s 100%%)"', $u[0], $u[1], $u[2] );
-			}
 
 			// Namizje: ploskve v parih (sprednja, zadnja stran lista).
 			$ploskve = array( $platnica( $knjiga ) );
